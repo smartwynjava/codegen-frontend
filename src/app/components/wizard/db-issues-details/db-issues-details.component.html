@@ -1,0 +1,85 @@
+<div class="mate-form-container">
+  <mat-card style="width: 100%; height: 100%;">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon color="red">error</mat-icon>
+        <p *ngIf="dbIssues?.generalIssue">Cannot generate the application. {{dbIssues.generalIssue}}</p>
+        <p *ngIf="!dbIssues?.generalIssue && dbIssues?.invalidDbInfo">Cannot generate the application. Please make sure that the connection info. is correct and the database is accessible.</p>
+        <p *ngIf="!dbIssues?.generalIssue && !dbIssues?.invalidDbInfo">Cannot generate the application. Your database schema has the following issues.</p>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content *ngIf="!dbIssues?.generalIssue && !dbIssues?.invalidDbInfo">
+      <mat-accordion class="example-headers-align" [displayMode]="'flat'" multi>
+        <mat-expansion-panel [expanded]="true" *ngIf="dbIssues.tablesWithoutPrimaryKeys">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              Missing primary keys
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+            Every table must have a primary key. The following tables do not have a primary key.
+          <ul fxLayout="row wrap">
+            <li *ngFor="let table of dbIssues.tablesWithoutPrimaryKeys" fxFlex="45" class="list-item">{{table}}</li>
+          </ul>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel [expanded]="true" *ngIf="dbIssues.invalidPrimaryKeys">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              Invalid primary keys
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          Every table should have a valid primary key. The following tables do not have valid primary keys.
+          Please refer to documentation for rules related to primary key validity.
+          <ul fxLayout="row wrap">
+            <li *ngFor="let table of dbIssues.invalidPrimaryKeys" fxFlex="45" class="list-item">{{table}}</li>
+          </ul>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel [expanded]="true" *ngIf="dbIssues.tablesHavingVersionColumn">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              'versiono' column
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          A table cannot have a column named 'versiono'. The following tables have this column.
+          <ul fxLayout="row wrap">
+            <li *ngFor="let table of dbIssues.tablesHavingVersionColumn" fxFlex="45" class="list-item">{{table}}</li>
+          </ul>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel [expanded]="true" *ngIf="dbIssues.invalidRelation">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              Invalid relationships
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          Relationships must be based on primary keys. The following relationships are not based on primary keys.
+          <ul fxLayout="row wrap">
+            <li *ngFor="let relation of dbIssues.invalidRelation" fxFlex="45" class="list-item">{{relation}}</li>
+          </ul>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel [expanded]="true" *ngIf="dbIssues.unSupportedTypes">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              Unsupported datatypes
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          The following tables/columns have datatypes that are currently not supported by fastCode.
+          <div *ngFor="let table of dbIssues.unSupportedTypes | keyvalue">
+            <strong>{{table.key}}</strong>
+            <ul fxLayout="row wrap">
+              <li *ngFor="let column of table.value" fxFlex="45" class="list-item">{{column}}</li>
+            </ul>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+
+    </mat-card-content>
+    <mat-card-actions>
+      <div class="mate-form-control">
+        <button mat-raised-button color="primary" (click)="back()">Back</button>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+</div>

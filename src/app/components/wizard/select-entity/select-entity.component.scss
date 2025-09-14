@@ -1,0 +1,26 @@
+.example-container{
+    max-height: 80vh;
+    overflow: auto;
+}
+.tableHead{
+    max-width:100px ;
+    white-space: normal;
+    word-wrap: break-word;
+}
+.name-col{
+    width: 15vw ;
+}
+
+.header-cell {
+    white-space: normal;
+    word-wrap: break-word;
+    width: '100px';
+    max-width: '150px'
+}
+
+.name-header-cell {
+    white-space: normal;
+    word-wrap: break-word;
+    width: '15vw';
+    max-width: '15vw'
+}

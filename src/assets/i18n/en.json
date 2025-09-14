@@ -1,0 +1,73 @@
+{
+    "General": {
+        "Actions": {
+            "Save": "Save",
+            "Cancel": "Cancel",
+            "OK": "OK",
+            "Delete": "Delete",
+            "Edit": "Edit",
+            "Confirm": "Confirm",
+            "Select": "Select",
+            "Pause": "Pause",
+            "Back": "Back",
+            "Actions": "Actions",
+            "DeLink": "De-link",
+            "Add": "Add"
+        },
+        "Errors": {
+            "Required": "Field is required.",
+            "LengthExceeding": "Length cannot be greater than {{length}}.",
+            "LengthShort": "Length cannot be less than {{length}}.",
+            "InvalidFormat": "Invalid format.",
+            "PasswordMismatch": "Passwords do not match."
+        }
+    },
+    "en": "English",
+    "fr": "French",
+    "Workspace": {
+        "Search": "Search",
+        "Message":{
+            "CreatedOn": "Created",
+            "NoWorkspace": "No workspaces found.",
+            "Create": "Create Workspace"
+        },
+        "Actions":{
+            "ToggleList": "Back to workspace list"
+        }
+    },
+    "LOGIN": {
+        "LOGIN": "Login",
+        "ERRORS": {
+          "INVALID-CREDENTIALS": "Wrong username or password.",
+          "INACTIVE-USER": [
+            "Email is not confirmed. Check your email to verify your email or click",
+            "here",
+            "to resend confirmation link."
+          ]
+        },
+        "FIELDS": {
+          "USERNAME": "Username",
+          "PASSWORD": "Password"
+        },
+        "MESSAGES": {
+          "FORGOT-PASSWORD": "forgot password?",
+          "REGISTER": "Don't have an account? Register <a href=\"javascript:;\"> here.</a>",
+          "OIDC-TITLE": "Login via your OpenID Connect provider."
+        }
+      },
+    "ACCOUNT": {
+        "CONFIRM-EMAIL": {
+          "CONFIRMED-HEADING": "Email address confirmed",
+          "CONFIRMED-MESSAGE": "You have successfully confirmed your email. You can log in to your account now.",
+          "NOT-CONFIRMED-HEADING": "Email address not confirmed",
+          "NOT-CONFIRMED-MESSAGE": "We cannot confirm your email. Try again or contact support@getfastcode.com"
+        },
+        "REGISTER": {
+          "TITLE": "Register",
+          "COMPLETE-TITLE": "Thank You For Registering",
+          "CHECK-EMAIL-MESSAGE": "Please check your email and confirm your email address.",
+          "CONTACT-MESSAGE": "For any query you can contact us at support@fastcode.com",
+          "LOGIN-MESSAGE": "Already have an account? Login <a href=\"javascript:;\"> here.</a>"
+        }
+    }
+}

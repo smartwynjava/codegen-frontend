@@ -1,0 +1,27 @@
+<div class="template-dialog">
+  <div class="dialog-header">
+    <h2 class="dialog-header-title" style="margin:0;">{{title}}
+      <button mat-icon-button color="basic" (click)="dialogRef.close(false)">
+        <mat-icon>close</mat-icon>
+      </button>&nbsp;
+    </h2>
+  </div>
+  <div class="dialog-content">
+    
+    The following files have conflicts. Please resolve these conflicts manually.
+    You can run the following command on the command prompt to list these files.
+    <span class="git-command">git diff --name-only --diff-filter=U</span>
+    <br>
+    <br>
+    <ng-container *ngFor="let conflict of data.conflictfiles">
+      <h4 class="error-msg ">
+        <!-- <mat-icon style="margin:0;">error</mat-icon>&nbsp;  -->
+        {{conflict}}
+      </h4>
+    </ng-container>
+    <br>
+  </div>
+  <!-- <div mat-dialog-actions class="fc-text-right">
+    <button mat-raised-button color="warn" (click)="dialogRef.close(true)">Close</button>
+  </div> -->
+</div>

@@ -1,0 +1,56 @@
+<form class="mate-form-container" [formGroup]="stepperForm">
+    <mat-card>
+        <mat-card-content class="mat_card_content">
+            <div class="mate-form-control form-fields" formGroupName="zeroFormGroup">
+                <mat-form-field >
+                    <input matInput duplicateName placeholder="Application name" formControlName="name">
+                    <mat-hint>Ex: myTestApp</mat-hint>
+                </mat-form-field>
+                  <mat-error *ngIf="ef.zeroFormGroup.get('name').hasError('duplicateApp')">
+                    App already exists
+                  </mat-error>
+                <div class="text-danger animated bounce delay-1s"
+                    *ngIf="ef.zeroFormGroup.get('name').dirty || ef.zeroFormGroup.get('name').touched">
+                    <span *ngIf="ef.zeroFormGroup.get('name').hasError('required')">
+                        Please enter application name.
+                    </span>
+
+                    <span
+                        *ngIf="ef.zeroFormGroup.get('name').hasError('minlength') && !(ef.zeroFormGroup.get('name').hasError('pattern'))">
+                        Minimum length must be 2.
+                    </span>
+                    <span *ngIf="ef.zeroFormGroup.get('name').hasError('maxlength')">
+                        Maximum length should not more than 32.
+                    </span>
+                    <span *ngIf="ef.zeroFormGroup.get('name').hasError('pattern')">
+                        Invalid application name.
+                    </span>
+                </div>
+            </div>
+            <div class="mate-form-control form-fields" formGroupName="zeroFormGroup">
+                <mat-form-field >
+                    <textarea matInput placeholder="Description" formControlName="description"></textarea>
+                </mat-form-field>
+                <div class="text-danger animated bounce delay-1s"
+                    *ngIf="ef.zeroFormGroup.get('description').dirty ||
+                    ef.zeroFormGroup.get('description').touched">
+                    <!-- <span *ngIf="ef.zeroFormGroup.get('description').hasError('required')">
+                        Please enter application description.
+                    </span> -->
+                    <span *ngIf="ef.zeroFormGroup.get('description').hasError('minlength')">
+                        Minimum length must be 2.
+                    </span>
+                    <span *ngIf="ef.zeroFormGroup.get('description').hasError('maxlength')">
+                        Maximum length should not more than 1000.
+                    </span>
+                </div>
+            </div>
+        </mat-card-content>
+        <mat-card-actions>
+            <div class="mate-form-control">
+                <button mat-raised-button matStepperNext >Next</button>
+
+            </div>
+        </mat-card-actions>
+    </mat-card>
+</form>

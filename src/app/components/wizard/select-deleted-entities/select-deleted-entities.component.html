@@ -1,0 +1,31 @@
+<div class="mate-form-container">
+  <mat-card>
+    <mat-card-header class="column_header">
+      <!-- <mat-card-title>Select Entities to generate frontend components code</mat-card-title> -->
+      <mat-card-title>The following tables are deleted from database, select if you want to delete frontend and backend extended classes for these tables.
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list role="list">
+        <ng-container *ngFor="let entity of entities; let index = index">
+          <mat-list-item role="listitem" class="listTableName">
+            <mat-checkbox color="accent" #entitycol="matCheckbox"
+              (change)="updateEntityCheckList(entity, entitycol.checked)" [checked]="entitiesMap[entity]">
+              {{entity}}</mat-checkbox>
+            <mat-divider></mat-divider>
+          </mat-list-item>
+        </ng-container>
+      </mat-list>
+    </mat-card-content>
+    <mat-card-actions>
+      <div class="mate-form-control">
+        <button color="primary" mat-raised-button routerLink="/fastcode/home">Cancel</button>
+        <button color="primary" mat-raised-button matStepperPrevious>Back</button>
+        <button color="primary" mat-raised-button matStepperNext *ngIf="!isLastStep">Next</button>
+        <button color="accent" mat-raised-button (click)="generate()" [ngClass]="{'skip-generate-btn': !isLastStep}">
+          <ng-container *ngIf="!isLastStep">Skip & </ng-container>Generate
+        </button>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+</div>

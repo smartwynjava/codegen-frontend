@@ -1,0 +1,37 @@
+<div class="mate-container">
+    <div class="card-container">
+        <mat-card class="card">
+            <h2>
+                <mat-icon>settings</mat-icon>
+                <ng-container *ngIf="provider === 'github'"><span>GitHub configuration</span></ng-container>
+                <ng-container *ngIf="provider === 'gitlab'"><span>GitLab configuration</span></ng-container>
+            </h2>
+
+            <div>
+                <p>
+                    <br>
+                    <b>Note:</b>
+                    <i>
+                        You can revoke this access at any time in your
+                        <ng-container *ngIf="provider === 'github'"><a
+                                href="{{gitConfig.githubHost}}/settings/applications">GitHub</a></ng-container>
+                        <ng-container *ngIf="provider === 'gitlab'"><a
+                                href="{{gitConfig.gitlabHost}}/profile/applications">GitLab</a></ng-container>
+                        settings.
+                    </i>
+                </p>
+            </div>
+
+            <p>
+                &nbsp;
+            </p>
+
+            <section *ngIf="isLoading" class="small-spinner-container">
+                <mat-spinner></mat-spinner>
+            </section>
+            <div *ngIf="!isLoading" class="alert alert-{{alertType}}">
+                {{message}}
+            </div>
+        </mat-card>
+    </div>
+</div>

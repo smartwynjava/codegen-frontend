@@ -1,0 +1,90 @@
+<div fxLayout fxLayoutGap="20" class="list-container">
+    <div fxLayout="column" *ngIf="showList || !isMediumDeviceOrLess" fxFlex="{{listFlexWidth}}" class="task-list">
+
+        <div class="sort-value-block">
+            <!-- <mat-form-field class="full-width">
+                <input matInput placeholder="{{'Workspace.Search' | translate}}" [(ngModel)]="searchText"
+                    (ngModelChange)="applyFilters()" />
+            </mat-form-field> -->
+
+            <div class="create-task">
+                <button color="primary" mat-flat-button [disabled]="!isCreatePermission"
+                    (click)="addNew()">{{'Workspace.Message.Create' | translate}}</button>
+            </div>
+        </div>
+
+        <div class="list">
+            <div *ngFor="let workspace of workspaces"
+                [ngClass]="{'list-item': true, 'active': (selectedWorkspace?.id === workspace.id)}" class="list-item"
+                (click)="selectWorkspace(workspace)">
+                <span class="task-icon">
+                    <mat-icon>work</mat-icon>
+                </span>
+                <div fxLayout="fc-row">
+                    <div class="title" fxFlex>
+                        {{workspace.name}}</div>
+
+                </div>
+                <div class="content">
+                    <span>{{workspace.description}}</span>
+                </div>
+                <div class="created">
+                    <div fxFlex="nogrow" class="badge-time">
+                        {{'Workspace.Message.CreatedOn' | translate}} {{(workspace.createdDate | date:'medium')}}
+                    </div>
+                </div>
+
+                <!-- <div class="dropdown">
+                    <button type="button" class="dropdown-toggle" data-toggle="dropdown">
+                        <i class="material-icons">more_vert</i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="javascript:;"
+                            (click)="delete(workspace)"><i class="material-icons">delete_outline</i>Delete
+                            Workspace</a>
+                        <a class="dropdown-item" *ngIf="isCreatePermission" href="javascript:;"
+                            (click)="editDetails(workspace)"><i class="material-icons">edit</i>Edit Workspace</a>
+                        <a class="dropdown-item" *ngIf="isAssignUserPermission" href="javascript:;"
+                            (click)="addUsers()"><i class="material-icons">person_add</i>Add users</a>
+                        <a class="dropdown-item" *ngIf="isRemoveUserPermission" href="javascript:;"
+                            (click)="removeUsers()"><i class="material-icons">clear</i>Remove users</a>
+                    </div>
+                </div> -->
+
+            </div>
+            <div class="nothing-to-see" *ngIf="!loading && workspaces.length == 0">
+                <span translate="Workspace.Message.NoWorkspace"></span>
+            </div>
+            <section class="small-spinner-container" *ngIf="loading">
+                <mat-spinner></mat-spinner>
+            </section>
+        </div>
+
+    </div>
+
+    <div fxLayout="column" *ngIf="!showList || !isMediumDeviceOrLess" fxFlex="{{detailsFlexWidth}}">
+
+        <div class="fc-col-sm-12" *ngIf="isMediumDeviceOrLess">
+            <button color="default" mat-flat-button class="full-width" (click)="showList=!showList"
+                class="back-to-tasklist-btn">
+                <mat-icon>reply_all</mat-icon>&nbsp;&nbsp;{{'Workspace.Actions.ToggleList' | translate}}
+            </button>
+        </div>
+
+        <div class="top-breadcrumb-container">
+            <div class="top-breadcrumb">
+                <h1 class="template-title">Applications</h1>
+                <div style="float: right;">
+                    <button name="add" mat-raised-button color="primary" [disabled]="!isCreateAppPermission"
+                        routerLink="/fastcode/create-app/{{selectedWorkspace?.id}}">Create application</button>
+                </div>
+            </div>
+        </div>
+
+        <fc-application *ngIf="selectedWorkspace"
+            [ngClass]="{'task-details-wrap': !isMediumDeviceOrLess,'task-details-wrap-small': isMediumDeviceOrLess}"
+            fxLayout="column" [workspace]="selectedWorkspace"
+            ></fc-application>
+    </div>
+
+</div>

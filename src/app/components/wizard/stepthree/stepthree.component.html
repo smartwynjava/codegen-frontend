@@ -1,0 +1,54 @@
+<div class="mate-form-container">
+   <form [formGroup]="stepperForm">
+      <mat-card>
+         <mat-card-content class="mat_card_content">
+            <ng-container *ngIf="ef.authInfoFormGroup.get('isuserTable').value == 'yes' || getIsEmailConfirmedMapping">
+               <div class="mate-form-control form-fields">
+                  <strong>Authentication Table: </strong> {{ef.authInfoFormGroup.get('authenticationTable').value}}
+               </div>
+               <div class="mate-form-control form-fields" formGroupName="thirdFormGroup">
+                  <strong>Authentication Field(s) Mapping</strong>
+               </div>
+               <ng-container *ngFor="let mappingField of selectedMappingFieldsList">
+                  <div class="mate-form-control form-fields" formGroupName="thirdFormGroup">
+                     <mat-form-field>
+                        <mat-label [fcHelp]="mappingField.helpText">{{mappingField.fieldName}}</mat-label>
+                        <mat-select (selectionChange)='onOptionsSelected($event)'
+                           [formControlName]="mappingField.fieldName">
+                           <mat-option value="">select</mat-option>
+                           <ng-container *ngFor="let fetchedColumn of columnsList">
+                              <span
+                                 [matTooltip]="
+                                    selectedFields.indexOf(fetchedColumn.fieldName) > -1 ? 'Column already mapped to some other field.' :
+                                    !mappingField.isNullable && fetchedColumn.isNullable ? 'Cannot map a nullable column to this field.' :
+                                    fetchedColumn.fieldType.toLowerCase() != mappingField.fieldType.toLowerCase() ? 'Data type of column does not match' : ''">
+                                 <mat-option [disabled]="
+                                    (selectedFields.indexOf(fetchedColumn.fieldName) > -1) || 
+                                    !(mappingField.isNullable || fetchedColumn.isNullable == mappingField.isNullable) ||
+                                    fetchedColumn.fieldType?.toLowerCase() != mappingField.fieldType?.toLowerCase()"
+                                    [value]="fetchedColumn.fieldName">
+                                    {{fetchedColumn.fieldName}}
+                                 </mat-option>
+                              </span>
+                           </ng-container>
+                        </mat-select>
+                     </mat-form-field>
+                     <div *ngIf="thirdFormGroup.get([mappingField.fieldName]).errors" class="invalid-feedback">
+                        <div *ngIf="thirdFormGroup.get([mappingField.fieldName]).errors.required">
+                           {{mappingField.fieldName}} is required</div>
+                     </div>
+                  </div>
+               </ng-container>
+            </ng-container>
+         </mat-card-content>
+         <mat-card-actions>
+            <div class="mate-form-control">
+               <button color="primary" mat-raised-button routerLink="/fastcode/home">Cancel</button>
+               <button color="primary" mat-raised-button matStepperPrevious>Back</button>
+               <button color="primary" [disabled]="!thirdFormGroup.valid" mat-raised-button matStepperNext (click)="nextStep()">Next</button>
+               <button color="accent" [disabled]="!thirdFormGroup.valid" mat-raised-button (click)="generate()" class="skip-generate-btn">Skip & Generate</button>
+            </div>
+         </mat-card-actions>
+      </mat-card>
+   </form>
+</div>

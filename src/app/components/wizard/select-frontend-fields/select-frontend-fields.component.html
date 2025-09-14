@@ -1,0 +1,166 @@
+<div class="mate-form-container">
+	<ng-container *ngIf="!tablesFecthed">
+		<mat-spinner class="custom-spinner" diameter="60"></mat-spinner>
+	</ng-container>
+	<ng-container *ngIf="tablesFecthed">
+		<mat-card>
+			<mat-card-header>
+				<mat-card-title>Select Fields for Front-end (Optional)</mat-card-title>
+			</mat-card-header>
+			<mat-card-content class="mat_card_content">
+        <p class="add-on-description">
+          For each entity, please select the fields to be displayed in the List and the Create/Update UI components.
+        </p>
+				<div class="h100" fxLayout fxLayoutGap="20px">
+					<div class="code-left-col" fxFlex="25%">
+						<h3>Tables</h3>
+						<div class="step-list-container">
+							<ul>
+								<mat-list role="list">
+									<ng-container *ngFor="let tableRow of tablesList; let tableIndex = index">
+										<mat-list-item class="tablelist" role="listitem"
+											(click)="currTable=tableRow; currTableIndex=tableIndex;
+											updateOrderFieldsForList();updateOrderFieldsForCreate();setOrder();updateFields();"
+											class="listTableName" [ngClass]="{'active_element': (currTableIndex== tableIndex)}">
+											{{tableRow}}
+										</mat-list-item>
+									</ng-container>
+								</mat-list>
+							</ul>
+						</div>
+					</div>
+					<div fxLayout='column'fxFlex='75%' >
+						<ng-container *ngIf="tabIndex">
+							<h3>Columns</h3>
+						</ng-container>
+						<ng-container *ngIf="!tabIndex">
+							<div style="display: flex; justify-content: space-between; ">
+								<h3>Columns</h3>
+								<button color="accent" mat-flat-button (click)="loadPreview()">Preview</button>
+							</div>
+						</ng-container>
+					
+					<mat-tab-group (selectedTabChange)="tabChanged($event)">
+						<mat-tab label="List">
+							<mat-tab-content style="display: flex;">
+								<div class="code-right-col" fxFlex='80'>
+									<div>
+										<!-- <ng-container *ngIf="!columnsFecthed">
+											<mat-spinner class="custom-spinner" diameter="50"></mat-spinner>
+										</ng-container> -->
+										<ng-container>
+											
+											<table mat-table [dataSource]="tablesMap[currTable]">
+												<ng-container [matColumnDef]="column" *ngFor="let column of displayedColumns">
+													<th mat-header-cell *matHeaderCellDef>
+														{{column}}
+													</th>
+													<td mat-cell *matCellDef="let element; let cIndex = index">
+														<ng-container *ngIf="(column==='Name')">
+															{{element.fieldName}}
+														</ng-container>
+														<ng-container *ngIf="(column==='Type')">
+															{{element.fieldType}}
+														</ng-container>
+														<ng-container *ngIf="(column==='Mandatory')">
+															{{element.isNullable? 'No': 'Yes'}}
+														</ng-container>
+														<ng-container *ngIf="(column==='List')">
+															<mat-checkbox
+															(change)="updateOrderFieldsForList();updateOrderFieldsForCreate();setOrder();updateFields();" color="accent" #descriptivecol="matCheckbox" [(ngModel)]="fields[currTable][element.fieldName]['display']"
+																name="{{element.fieldName}}"></mat-checkbox>
+														</ng-container>
+														<ng-container *ngIf="(column==='Sort')">
+															<mat-radio-button style="margin-left: 10px;" [name]="'sff' + element.fieldName" [checked]="columnData['selected'+currTableIndex] === element.fieldName" #sortcol
+                    											  (change)="columnData['selected'+currTableIndex] = element.fieldName;
+                     											   changeSortFields(sortcol.checked,tablesList[currTableIndex],element.fieldName)">
+																	</mat-radio-button>
+														</ng-container>
+														
+													</td>
+												</ng-container>
+												<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+												<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+											</table>
+										</ng-container>
+									</div>
+								</div>
+								<div cdkDropList class="example-list" (cdkDropListDropped)="drop($event);setOrder()" fxflex='20'>
+									<h4 class="field-order">
+									Field Order
+									</h4>
+									<div class="example-box" *ngFor="let move of fieldOrderForList[currTable]" cdkDrag>
+										<div class="example-custom-placeholder" *cdkDragPlaceholder> </div>
+										{{move.fieldName}}
+									</div>
+								</div>
+							</mat-tab-content>
+						</mat-tab>
+						<mat-tab label="Create/Update">
+							<mat-tab-content style="display: flex;">
+								<div class="code-right-col" fxFlex='80'>
+									<div>
+										<!-- <ng-container *ngIf="!columnsFecthed">
+											<mat-spinner class="custom-spinner" diameter="50"></mat-spinner>
+										</ng-container> -->
+										<ng-container>
+											<table mat-table [dataSource]="tablesMap[currTable]">
+												<ng-container [matColumnDef]="column" *ngFor="let column of displayedColumns2">
+													<th mat-header-cell *matHeaderCellDef>
+														{{column}}
+													</th>
+													<td mat-cell *matCellDef="let element; let cIndex = index">
+														<ng-container *ngIf="(column==='Name')">
+															{{element.fieldName}}
+														</ng-container>
+														<ng-container *ngIf="(column==='Type')">
+															{{element.fieldType}}
+														</ng-container>
+														<ng-container *ngIf="(column==='Mandatory')">
+															{{element.isNullable? 'No': 'Yes'}}
+														</ng-container>
+														<ng-container *ngIf="(column==='Create/Update')">
+															<mat-checkbox (change)="
+															updateOrderFieldsForList();updateOrderFieldsForCreate();setOrder();updateFields();
+															" [disabled]="element.isAutogenerated || (element.isPrimaryKey && !element.isAutogenerated)" color="accent" #descriptivecol="matCheckbox" [(ngModel)]="fields[currTable][element.fieldName]['create_update']"
+																name="{{element.fieldName}}"></mat-checkbox>
+														</ng-container>
+														
+													</td>
+												</ng-container>
+												<tr mat-header-row *matHeaderRowDef="displayedColumns2"></tr>
+												<tr mat-row *matRowDef="let row; columns: displayedColumns2;"></tr>
+											</table>
+										</ng-container>
+									</div>
+								</div>
+								<div cdkDropList class="example-list" (cdkDropListDropped)="drop2($event); setOrder()" fxflex='20'>
+									<h4 class="field-order">
+									Field Order
+									</h4>
+									<div class="example-box" *ngFor="let move of fieldOrderForCreate[currTable]" cdkDrag>
+										<div class="example-custom-placeholder" *cdkDragPlaceholder> </div>
+										{{move.fieldName}}
+									</div>
+								</div>
+							</mat-tab-content>
+						</mat-tab>
+						
+					</mat-tab-group >
+				
+				</div>
+			</div>
+			</mat-card-content>
+			<!-- <mat-error *ngIf="!completed">
+                For each entity, please select a field to describe it.
+            </mat-error> -->
+			<mat-card-actions>
+				<div class="mate-form-control">
+                    <button color="primary" mat-raised-button routerLink="/fastcode/home">Cancel</button>
+					<button color="primary" mat-raised-button matStepperPrevious>Back</button>
+					<button color="accent" mat-raised-button (click)="generate()" class="generate-btn">Generate</button>
+				</div>
+			</mat-card-actions>
+		</mat-card>
+	</ng-container>
+</div>

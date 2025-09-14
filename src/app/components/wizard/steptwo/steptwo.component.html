@@ -1,0 +1,160 @@
+<form class="mate-form-container" [formGroup]="stepperForm.get('secondFormGroup')">
+  <!-- <ng-container *ngIf="basicAppApiStarted">
+      <mat-spinner class="custom-spinner" diameter="60"></mat-spinner>
+      <span class="custom-spinner-text">Gathering database schema information...</span>
+   </ng-container> -->
+  <ng-container *ngIf="!basicAppApiStarted">
+    <mat-card>
+      <mat-card-content class="mat_card_content">
+        <!-- <div class="sample-schema-container" *ngIf="stepperForm.get('firstFormGroup')?.get('upgrade')?.value != 'true'">
+          <div>
+            <mat-radio-group formControlName="dbInfo" (change)="handleDbInfoChange()">
+              <span class="dbinfo-rb">
+                <mat-radio-button value="userProvided">Provide database info</mat-radio-button>
+              </span>
+              <span>
+                <mat-radio-button value="sample">Use sample database</mat-radio-button>
+              </span>
+            </mat-radio-group>
+          </div>
+        </div> -->
+        <!-- <ng-container *ngIf="stepperForm.get('secondFormGroup').get('dbInfo').value == 'sample'">
+          <div class="mate-form-control form-fields">
+            <mat-form-field>
+              <mat-label fcHelp="Select sample schema">Schema</mat-label>
+              <mat-select #ss formControlName="schema">
+                <mat-option value="public">Timesheet</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <div *ngIf="secondFormGroup.controls.schema.errors" class="invalid-feedback">
+              <div *ngIf="secondFormGroup.controls.schema.errors.required">Schema is required</div>
+            </div>
+          </div>
+          <div>
+            <p style="width: 70%; font-size: 16px; margin: auto">
+              You have chosen to generate an application using a database for a sample timesheet application. 
+              We recommend that you go through every application generation screen so that you understand all the customization options provided by fastCode.
+              <br>
+              <br>
+              We hope you have a great experience!
+            </p>
+          </div>
+        </ng-container> -->
+
+        <ng-container *ngIf="stepperForm.get('secondFormGroup').get('dbInfo').value == 'userProvided'">
+          <div class="mate-form-control form-fields">
+            <mat-form-field>
+              <mat-label fcHelp="Type of database">Datasource</mat-label>
+              <mat-select #datasourceType formControlName="datasourceType">
+                <mat-option value="postgresql">Postgres</mat-option>
+                <mat-option value="mysql">Mysql</mat-option>
+                <mat-option value="oracle">Oracle</mat-option>
+                <mat-option value="sqlserver">Microsoft SQL Server</mat-option>
+              </mat-select>
+              <mat-error *ngIf="secondFormGroup.controls.datasourceType.errors?.required">
+                Datasource type is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <ng-container *ngIf="stepperForm.get('secondFormGroup').get('datasourceType').value != 'oracle'">
+            <div class="mate-form-control form-fields">
+              <mat-form-field>
+                <mat-label fcHelp="Name of application database">Database Name</mat-label>
+                <input matInput formControlName="databaseName" placeholder="fastcodeDb">
+                <!-- <mat-hint>Ex: fastCode</mat-hint> -->
+                <mat-error *ngIf="secondFormGroup.controls.databaseName.errors?.required">
+                  Database name is required.
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="stepperForm.get('secondFormGroup').get('datasourceType').value=='postgresql' ||
+            stepperForm.get('secondFormGroup').get('datasourceType').value=='sqlserver'">
+            <div class="mate-form-control form-fields">
+              <mat-form-field>
+                <mat-label fcHelp="Name of the application’s database schema">Schema Name</mat-label>
+                <input matInput formControlName="schema" value="public" placeholder="Ex: public">
+                <!-- <mat-hint>Ex: public</mat-hint> -->
+                <mat-error *ngIf="secondFormGroup.controls.schema.errors?.required">
+                  Schema name is required.
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </ng-container>
+          <div class="mate-form-control form-fields">
+            <mat-form-field>
+              <mat-label fcHelp="Database server host name">Hostname</mat-label>
+              <input matInput formControlName="hostName" placeholder="Ex: localhost">
+              <!-- <mat-hint>Ex: localhost</mat-hint> -->
+              <mat-error *ngIf="secondFormGroup.controls.hostName.errors?.required">
+                Database host is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <div class="mate-form-control form-fields">
+            <mat-form-field>
+              <mat-label fcHelp="Database server port number">Port</mat-label>
+              <input matInput [(ngModel)]="datasourcePort" formControlName="port" placeholder="Ex: 5432">
+              <!-- <mat-hint>Ex: 3306</mat-hint> -->
+              <mat-error *ngIf="secondFormGroup.controls.port.errors?.required">
+                Database port is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <ng-container *ngIf="stepperForm.get('secondFormGroup').get('datasourceType').value == 'oracle'">
+            <div class="mate-form-control form-fields">
+              <mat-form-field>
+                <mat-label fcHelp="Oracle SID or Service Name">Service type</mat-label>
+                <mat-select formControlName="serviceType">
+                  <mat-option value="sid">SID</mat-option>
+                  <mat-option value="service">Service Name</mat-option>
+                </mat-select>
+                <mat-error *ngIf="secondFormGroup.controls.serviceType.errors?.required">
+                  Service name is required.
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="stepperForm.get('secondFormGroup').get('datasourceType').value == 'oracle'">
+            <div class="mate-form-control form-fields">
+              <mat-form-field>
+                <mat-label fcHelp=" Oracle SID value or Service Name value">Value</mat-label>
+                <input matInput formControlName="serviceValue">
+                <mat-error *ngIf="secondFormGroup.controls.serviceValue.errors?.required">
+                  Service value is required.
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </ng-container>
+          <div class="mate-form-control form-fields">
+            <mat-form-field>
+              <mat-label fcHelp="Database server user name">Username</mat-label>
+              <input matInput formControlName="jdbcUsername" placeholder="Ex: dbuser">
+              <!-- <mat-hint>Ex: dbuser</mat-hint> -->
+              <mat-error *ngIf="secondFormGroup.controls.jdbcUsername.errors?.required">
+                JdbcUsername is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <div class="mate-form-control form-fields">
+            <mat-form-field>
+              <mat-label fcHelp="Database server password">Password</mat-label>
+              <input type="password" matInput formControlName="jdbcPassword">
+              <!-- <mat-hint>Ex: dbpassword</mat-hint> -->
+              <mat-error *ngIf="secondFormGroup.controls.jdbcPassword.errors?.required">
+                JdbcPassword is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </ng-container>
+      </mat-card-content>
+      <mat-card-actions>
+        <div class="mate-form-control">
+          <button color="primary" mat-raised-button routerLink="/fastcode/home">Cancel</button>
+          <button color="primary" [disabled]="!secondFormGroup.valid" mat-raised-button type="button"
+            (click)="submitForm()">Next</button>
+        </div>
+      </mat-card-actions>
+    </mat-card>
+  </ng-container>
+</form>

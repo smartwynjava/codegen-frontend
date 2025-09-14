@@ -1,0 +1,143 @@
+<div class="mate-form-container">
+	<ng-container *ngIf="!tablesFecthed">
+		<mat-spinner class="custom-spinner" diameter="60"></mat-spinner>
+	</ng-container>
+	<ng-container *ngIf="tablesFecthed">
+		<mat-card>
+			<mat-card-header>
+				<mat-card-title>Select Entities for Code Generation (Optional)</mat-card-title>
+			</mat-card-header>
+			<mat-card-content>
+				<p class="add-on-description">
+					Backend repositories will be generated for all entities. Please select entities for which you want to generate
+					(a) the backend ReST controller & Application Services layers (b) the frontend UI components and Typescript
+					services.
+					<br>
+					Note: If you choose not to generate the front-end UI components, only front-end Typescript services to invoke
+					the backend ReST API will be generated for that entity.
+				</p>
+				<ng-container *ngIf="tablesFecthed">
+					<div class="example-container ">
+
+						<table mat-table [dataSource]="entities" class="entity-list">
+							<ng-container matColumnDef="Name">
+								<th mat-header-cell *matHeaderCellDef class="name-header-cell">
+									Name
+								</th>
+								<td mat-cell *matCellDef="let element;let i = index;">
+									{{element.name}}
+								</td>
+							</ng-container>
+
+							<ng-container matColumnDef="Backend Repository">
+								<th mat-header-cell *matHeaderCellDef class="header-cell">
+									Backend Repository
+								</th>
+								<td mat-cell *matCellDef="let element;let i = index;">
+									<mat-checkbox [checked]='true' disabled></mat-checkbox>
+								</td>
+							</ng-container>
+
+							<ng-container matColumnDef="Backend AppService">
+								<th mat-header-cell *matHeaderCellDef class="header-cell">
+									Backend AppService
+								</th>
+								<td mat-cell *matCellDef="let element;let i = index;">
+									<mat-checkbox [(ngModel)]='element.backendAppService'
+											[checked]='element.backendAppService'
+											(change)="updateFrontendCheck(element.backendAppService, i, backendAppService, 'appService')"
+											#backendAppService='matCheckbox'></mat-checkbox>
+								</td>
+							</ng-container>
+
+							<ng-container matColumnDef="Backend Controller">
+								<th mat-header-cell *matHeaderCellDef class="header-cell">
+									Backend Controller
+								</th>
+								<td mat-cell *matCellDef="let element;let i = index;">
+									<mat-checkbox [(ngModel)]='element.backendRestController'
+										[checked]='element.backendRestController'
+										(change)="updateFrontendCheck(element.backendRestController, i, backendController, 'controller')"
+										[disabled]="!element.backendAppService"
+										#backendController='matCheckbox'></mat-checkbox>
+								</td>
+							</ng-container>
+
+							<ng-container matColumnDef="Frontend Components">
+								<th mat-header-cell *matHeaderCellDef class="header-cell">
+									Frontend Components
+								</th>
+								<td mat-cell *matCellDef="let element;let i = index;">
+									<mat-checkbox color="accent" #entitycol="matCheckbox" [(ngModel)]='element.frontendComponents'
+											[disabled]="!element.backendRestController" (change)="updateEntityCheckList()">
+										</mat-checkbox>
+								</td>
+							</ng-container>
+
+							<ng-container matColumnDef="Audit">
+								<th mat-header-cell *matHeaderCellDef class="header-cell">
+									Audit
+								</th>
+								<td mat-cell *matCellDef="let element;let i = index;">
+									<mat-checkbox color="accent" [(ngModel)]='element.audit' (change)="updateEntityCheckList()">
+									</mat-checkbox>
+								</td>
+							</ng-container>
+
+							<!-- <ng-container [matColumnDef]="column" *ngFor="let column of displayedColumns">
+								<th mat-header-cell *matHeaderCellDef
+									[ngStyle]="{'width':column === 'Name' ? '15vw' : '100px','max-width':column === 'Name' ? '15vw' : '150px' }"
+									style="white-space: normal;
+                                            word-wrap: break-word;">
+									{{column}}
+								</th>
+								<td mat-cell *matCellDef="let element;let i = index;">
+									<ng-container *ngIf="(column==='Name')">
+										{{element.name}}
+									</ng-container>
+									<ng-container *ngIf="(column==='Backend Repository')">
+										<mat-checkbox [checked]='true' disabled></mat-checkbox>
+									</ng-container>
+									<ng-container *ngIf="(column==='Backend AppService')">
+										<mat-checkbox [(ngModel)]='element.backendAppService'
+											[checked]='element.backendAppService'
+											(change)="updateFrontendCheck(element.backendAppService, i, backendAppService)"
+											#backendAppService='matCheckbox'></mat-checkbox>
+									</ng-container>
+									<ng-container *ngIf="(column==='Backend Controller')">
+										<mat-checkbox [(ngModel)]='element.backendRestController'
+											[checked]='element.backendRestController'
+											(change)="updateFrontendCheck(element.backendRestController, i, backendController)"
+											[disabled]="!element.backendAppService"
+											#backendController='matCheckbox'></mat-checkbox>
+									</ng-container>
+									<ng-container *ngIf="(column==='Frontend Components')">
+										<mat-checkbox color="accent" #entitycol="matCheckbox" [(ngModel)]='element.frontendComponents'
+											[disabled]="!element.backendAppController" (change)="updateEntityCheckList()">
+										</mat-checkbox>
+									</ng-container>
+									<ng-container *ngIf="(column==='Audit' && auditCheck===true)">
+										<mat-checkbox color="accent" [(ngModel)]='element.audit' (change)="updateEntityCheckList()">
+										</mat-checkbox>
+									</ng-container>
+
+								</td> -->
+							<!-- </ng-container> -->
+							<tr mat-header-row *matHeaderRowDef="displayedColumns sticky:true"></tr>
+							<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+						</table>
+					</div>
+				</ng-container>
+			</mat-card-content>
+			<mat-card-actions>
+				<div class="mate-form-control">
+					<button color="primary" mat-raised-button routerLink="/fastcode/home">Cancel</button>
+					<button color="primary" mat-raised-button matStepperPrevious>Back</button>
+					<button color="primary" mat-raised-button (click)="completeStep()">Next</button>
+					<button color="accent" mat-raised-button (click)="generate()" class="skip-generate-btn">Skip &
+						Generate</button>
+				</div>
+			</mat-card-actions>
+		</mat-card>
+	</ng-container>
+</div>

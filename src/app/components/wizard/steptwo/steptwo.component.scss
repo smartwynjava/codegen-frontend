@@ -1,0 +1,13 @@
+.sample-schema-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.sample-schema-container > * {
+    width: 70%
+}
+
+.dbinfo-rb {
+    margin-right: 10px
+}

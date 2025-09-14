@@ -1,0 +1,72 @@
+<section class="spinner-container" *ngIf="loadingIde" style="z-index:99999999;">
+    <mat-spinner></mat-spinner>
+</section>
+<mat-toolbar class="toolbar">
+    <figure class="logo" routerLink="/" style="cursor: pointer">
+        <img src="../assets/images/logo.png" alt="logo" />
+    </figure>
+    <!-- <span>Fast Code</span> -->
+    <!-- <div *ngIf="isAuthenticated">
+        <a (click)="logout()">
+            <i class="fa fa-sign-out" aria-hidden="true"></i>
+            Sign-out
+        </a>
+    </div> -->
+    <!-- <span *ngIf="authenticationService.token">
+        <span [matMenuTriggerFor]="menu" class="profile-menu">
+            <mat-icon>open_in_new</mat-icon>
+            <span>Launch IDE</span>
+            </span>
+        <mat-menu #menu="matMenu">
+            <a mat-menu-item target="blank" (click)="goToLink(ide.Vscode)">
+                <img src="../assets/images/vs-code-icon.png" class="ide-link">
+                &nbsp; VS Code
+            </a>
+            <a mat-menu-item target="blank" (click)="goToLink(ide.Intellij)">
+                <img src="../assets/images/intellij-icon.png" class="ide-link">
+                &nbsp; Intellij
+            </a>
+            <a mat-menu-item target="blank" (click)="goToLink(ide.Eclipse)">
+                <img src="../assets/images/eclipse-icon.png" class="ide-link">
+                &nbsp; Eclipse
+            </a>
+            <a mat-menu-item target="blank" (click)="goToLink(ide.Terminal)" >
+                <img src="../assets/images/terminal-icon.png" class="ide-link">
+                &nbsp; Terminal
+            </a>
+        </mat-menu>
+    </span> -->
+
+    <span *ngIf="authenticationService.token" style="display: flex;">
+        <!-- <a href="https://dehv4i81ou5fb.cloudfront.net/fastCode-docker-dist.zip" class="profile-menu" style="margin-right: 20px; color: inherit;">
+            <mat-icon>download</mat-icon>
+            <span>Download offline</span>
+        </a> -->
+        <span [matMenuTriggerFor]="menu" class="profile-menu">
+            <mat-icon>account_circle</mat-icon>
+            <span>{{username}}</span>
+        </span>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item [matMenuTriggerFor]="userMgmt" *ngIf="hasUserReadPermission"><i class="material-icons"
+                    style="position: relative;top: 7px;">group</i>&nbsp; User Management</button>
+            <button mat-menu-item routerLink="/update-password"><i class="material-icons"
+                    style="position: relative;top: 7px;">vpn_key</i>&nbsp; Update Password</button>
+            <button mat-menu-item routerLink="/fastcode/update-profile"><i class="material-icons"
+                    style="position: relative;top: 7px;">person</i>&nbsp; Update Profile</button>
+            <button mat-menu-item routerLink="fastcode/git" *ngIf="hasGitConfigPermission"><i class="material-icons"
+                    style="position: relative;top: 7px;">settings</i>&nbsp; Configuration</button>
+            <button mat-menu-item (click)="logout()"><i class="material-icons"
+                    style="position: relative;top: 7px;color: red;">power_settings_new</i>&nbsp; Logout</button>
+
+            <mat-menu #userMgmt="matMenu">
+                <button mat-menu-item routerLink="/fastcode/user" *ngIf="hasUserReadPermission">&nbsp; Users</button>
+                <button mat-menu-item routerLink="/fastcode/role" *ngIf="hasRoleReadPermission">&nbsp; Roles</button>
+                <button mat-menu-item routerLink="/fastcode/permission" *ngIf="hasPermissionReadPermission">&nbsp; Permissions</button>
+                <button mat-menu-item routerLink="/fastcode/userrole" *ngIf="hasUserroleReadPermission">&nbsp; User Roles</button>
+                <button mat-menu-item routerLink="/fastcode/userpermission" *ngIf="hasUserpermissionReadPermission">&nbsp; User Permissions</button>
+                <button mat-menu-item routerLink="/fastcode/rolepermission" *ngIf="hasRolepermissionReadPermission">&nbsp; Role Permissions</button>
+            </mat-menu>
+
+        </mat-menu>
+    </span>
+</mat-toolbar>

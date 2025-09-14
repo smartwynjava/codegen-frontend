@@ -1,0 +1,27 @@
+<div class="menu-header">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-5 align-self-center">
+        <nav class="navbar navbar-expand-lg">
+          <ul class="navbar-nav menu-top">
+            <li class="nav-item home-menu">
+              <div class="logo" *ngIf="this.currentRouter === 'home'">
+                <a href="javascript:;">
+                  <figure>
+                    fastCode
+                  </figure>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="col-md-7 signout-btn" *ngIf="currentRouter !== 'design'">
+        <a (click)="logout()" class="signout-btn-color" href="javascript:;">
+          <i class="fa fa-sign-out" aria-hidden="true"></i>
+          Sign-out
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

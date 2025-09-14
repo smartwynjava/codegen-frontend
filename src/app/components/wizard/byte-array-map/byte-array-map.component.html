@@ -1,0 +1,60 @@
+<div class="mate-form-container">
+  <ng-container>
+    <mat-card>
+      <mat-card-header class="column_header">
+        <mat-card-title>Byte Array Map (Optional)</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="mat_card_content">
+        <p class="add-on-description">
+          For each entity, please select a field that will be used to
+        </p>
+        <div class="h100" fxLayout="row">
+          <div class="code-left-col" fxFlex="25">
+            <h3>Tables</h3>
+            <div class="step-list-container">
+              <ul>
+                <mat-list role="list" style="max-height: 250px;">
+                  <ng-container *ngFor="let tableRow of keys;">
+                    <mat-list-item class="tablelist" role="listitem" (click)="showFields(tableRow)"
+                      class="listTableName" [class.active_element]="tableRow==selectedTable">
+                      {{tableRow}}
+                    </mat-list-item>
+                  </ng-container>
+                </mat-list>
+              </ul>
+            </div>
+          </div>
+
+          <div class="code-right-col" fxFlex="75" *ngIf="selectedTable!=null">
+            <div class="step-list-container formId">
+              <div class="fields" fxLayout="row" *ngFor="let key of tablesMap[selectedTable]">
+                <h5 class="fieldsName" fxFlex="30">{{key.fieldName}}</h5>
+                <mat-form-field fxFlex="70">
+                  <mat-label>Select an option</mat-label>
+                  <mat-select 
+                    [(ngModel)]="selectedData[selectedTable][key.fieldName]"
+                    [(value)]="selectedData[selectedTable][key.fieldName]"
+                    (ngModelChange)="checkCompleteness()" multiple="false">
+                    <mat-option *ngFor="let option of optionList" [value]="option.value">{{option.label}}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+      <mat-error *ngIf="!completed">
+        For each entity, please select a field to describe it.
+      </mat-error>
+      <mat-card-actions>
+        <div class="mate-form-control">
+          <button color="primary" mat-raised-button routerLink="/fastcode/home">Cancel</button>
+          <button color="primary" mat-raised-button matStepperPrevious>Back</button>
+          <button color="primary" [disabled]="!completed" mat-raised-button (click)="completeStep()" matStepperNext>Next</button>
+          <button color="accent" mat-raised-button *ngIf="skipOrNot" (click)="generate()" class="skip-generate-btn">Skip &
+            Generate</button>
+        </div>
+      </mat-card-actions>
+    </mat-card>
+  </ng-container>
+</div>

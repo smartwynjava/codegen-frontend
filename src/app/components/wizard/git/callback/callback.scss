@@ -1,0 +1,58 @@
+/*****************responsive styles************************/
+@media only screen and (max-width: 1024px) {
+    .container {
+        padding: 5px;
+    }
+
+    :host ::ng-deep .form-fields > * {
+        width: 95%;
+    }
+}
+
+@media only screen and (min-width: 1025px) {
+    .mate-container {
+        padding: 15px;
+    }
+
+    .card-container {
+        margin-right: auto;
+        margin-left: auto;
+        width: 80%;
+    }
+
+    :host ::ng-deep .card {
+        margin-top: 15px;
+        width: 80%;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    :host ::ng-deep .form-fields > * {
+        width: 70%;
+    }
+}
+
+.logo {
+    display: inline;
+
+    img {
+        height: 45px;
+        border-radius: 23px;
+    }
+}
+
+.toolbar {
+    background: #428bca;
+    color: #fff;
+}
+
+section.small-spinner-container mat-spinner {
+    height: 44px !important;
+    width: 44px !important;
+    margin: 27px auto 0;
+}
+
+section.small-spinner-container svg {
+    width: 44px !important;
+    height: 44px !important;
+}

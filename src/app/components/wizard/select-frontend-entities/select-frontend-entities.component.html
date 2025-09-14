@@ -1,0 +1,38 @@
+<div class="mate-form-container">
+    <ng-container *ngIf="!tablesFecthed">
+        <mat-spinner class="custom-spinner" diameter="60"></mat-spinner>
+    </ng-container>
+    <ng-container *ngIf="tablesFecthed">
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>Select Entities for Front-end (Optional)</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <p class="add-on-description">
+                    Please select entities for which you want to generate both UI components and Typescript services. 
+                    If you don't select an entity, only Typescript services will be generated for that entity.
+                </p>
+                <ng-container *ngIf="this.tablesFecthed">
+                    <mat-list role="list" class="step-list-container">
+                        <ng-container *ngFor="let entity of entities; let index = index">
+                            <mat-list-item role="listitem" class="listTableName">
+                                <mat-checkbox color="accent" #entitycol="matCheckbox"
+                                    (change)="updateEntityCheckList(entity, entitycol.checked)"
+                                    [checked]="entitiesMap[entity]">{{entity}}</mat-checkbox>
+                                <mat-divider></mat-divider>
+                            </mat-list-item>
+                        </ng-container>
+                    </mat-list>
+                </ng-container>
+            </mat-card-content>
+            <mat-card-actions>
+                <div class="mate-form-control">
+                    <button color="primary" mat-raised-button routerLink="/fastcode/home">Cancel</button>
+                    <button color="primary" mat-raised-button matStepperPrevious>Back</button>
+                    <button color="primary" mat-raised-button (click)="completeStep()">Next</button>
+                    <button color="accent" mat-raised-button (click)="generate()" class="skip-generate-btn">Skip & Generate</button>
+                </div>
+            </mat-card-actions>
+        </mat-card>
+    </ng-container>
+</div>

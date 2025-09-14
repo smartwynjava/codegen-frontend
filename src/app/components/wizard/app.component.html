@@ -1,0 +1,381 @@
+<div class="mate-container">
+  <div [formGroup]="wizardForm">
+    <mat-horizontal-stepper labelPosition="bottom" [linear]="isLinear" #hor_stepper class="stepper_class"
+      (selectionChange)="stepChange($event)">
+      <mat-step formGroupName="secondFormGroup" (click)="stepperSelectedIndex = 1"
+        [ngClass]="{'active' : stepperSelectedIndex == 1}" [editable]="editable">
+        <ng-template matStepLabel>Database Information</ng-template>
+        <div *ngIf="checkingDbIssues" class="progress-step-container">
+          <div class="step-running">
+            <div class="step">
+              <mat-spinner></mat-spinner>
+              <mat-label class="label">Validating database info</mat-label><br />
+            </div>
+          </div>
+        </div>
+        <app-select-primary-keys *ngIf="!checkingDbIssues && getPkMapping" [stepperForm]="wizardForm" [tableData]="noPrimaryKeyTablesDetails" (completeSelectPrimaryKeysStep)="completeSelectPrimaryKeysStep()"></app-select-primary-keys>
+        <app-db-issues-details [dbIssues]="dbIssues" *ngIf="!checkingDbIssues && showDbIssues" (hideDbIssue)="hideDbIssue()"></app-db-issues-details>
+        <app-steptwo [stepperForm]="wizardForm" *ngIf="!checkingDbIssues && !showDbIssues && !getPkMapping" (submitSecondForm)="submitForm2()"></app-steptwo>
+      </mat-step>
+
+      <mat-step formGroupName="firstFormGroup" [stepControl]="wizardForm.get('firstFormGroup')" [editable]="editable"
+        (click)="stepperSelectedIndex = 0">
+        <ng-template matStepLabel>Application Information</ng-template>
+        <ng-container *ngIf="basicAppApiStarted">
+          <mat-card>
+            <div class="progress-step-container">
+              <div *ngFor="let st of reverseMappingSteps" [ngClass]="st.class">
+                <div class="step">
+                  <mat-icon *ngIf="st.status == 'completed' || st.status == 'failed'">{{st.icon}}</mat-icon>
+                  <mat-spinner *ngIf="st.status == 'running'"></mat-spinner>
+                  <mat-label class="label">{{st.label}}</mat-label><br />
+                </div>
+                <mat-label class="error-message" *ngIf="st.error">{{st.error}}</mat-label>
+              </div>
+            </div>
+            <div class="text-center">
+              <button mat-raised-button color="primary" *ngIf="reverseMapError" (click)="backFromReverseMappingError()">
+                Back
+              </button>
+            </div>
+          </mat-card>
+        </ng-container>
+        <app-stepone *ngIf="!basicAppApiStarted" [checkProduction]="checkProduction" [stepperForm]="wizardForm"
+          (configureGitEvent)="configureGit()"
+          (sharedData)="updateSharedData($event)" (submitFirstForm)="submitForm1()"
+          [gitData]="gitData"></app-stepone>
+      </mat-step>
+
+      <mat-step formGroupName="authInfoFormGroup" *ngIf="!wizardForm.get('firstFormGroup').value?.upgrade"
+        (click)="stepperSelectedIndex = 2" [ngClass]="{'active' : stepperSelectedIndex == 2}"
+        [stepControl]="wizardForm.get('authInfoFormGroup')" [editable]="editable">
+        <ng-template matStepLabel>Authentication Information</ng-template>
+        <app-authentication-info [stepperForm]="wizardForm" [wizardDetails]="wizardDetails" [skipOrNot]="skipOrNot" (generateCode)="skipRemainingStepsAndGenerateCode()"
+        ></app-authentication-info>
+      </mat-step>
+      <mat-step (click)="stepperSelectedIndex = 2" [ngClass]="{'active' : stepperSelectedIndex == 2}"
+        [editable]="editable" *ngIf="secStepCompleted">
+        <ng-template matStepLabel>Byte fields mapping</ng-template>
+        <app-byte-array-map 
+          [stepperForm]="wizardForm" [skipOrNot]="skipOrNotByte"
+          (completeByteFieldMappingStep)="completeByteFieldMappingStep()"
+          (generateCode)="skipRemainingStepsAndGenerateCode()">
+        </app-byte-array-map>
+      </mat-step>
+
+      <mat-step [editable]="editable" (click)="stepperSelectedIndex = 6"
+        [ngClass]="{'active' : stepperSelectedIndex == 6}">
+        <div class="mate-form-container">
+          <div class="form-container">
+            <mat-card>
+              <mat-card-header>
+                <mat-card-title>Select add-on modules (Optional)</mat-card-title>
+              </mat-card-header>
+              <ng-template matStepLabel>Add-on Modules (Optional)</ng-template>
+              <mat-card-content class="mat_card_content">
+                <div class="add-on-container" fxLayout="row wrap">
+                  <mat-card [ngClass]="{'add-on-item': true, 'selected': !!wizardForm.get('documentApi').value}" fxFlex.gt-sm="30" fxFlex="45">
+                    <mat-card-header>
+                      <mat-card-title>
+                        <mat-checkbox formControlName="documentApi">Document Mgmt. API</mat-checkbox>
+                      </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="add-on-image-container">
+                        <img mat-card-image src="/assets/images/api.png">
+                      </div>
+                      <p>
+                        Store, lock, and version documents.
+                      </p>
+                    </mat-card-content>
+                  </mat-card>
+                  <mat-card [ngClass]="{'add-on-item': true, 'selected': !!wizardForm.get('emailApi').value}" fxFlex.gt-sm="30" fxFlex="45">
+                    <mat-card-header>
+                      <mat-card-title>
+                        <mat-checkbox formControlName="emailApi">Email API</mat-checkbox>
+                      </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="add-on-image-container">
+                        <img mat-card-image src="/assets/images/api.png">
+                      </div>
+                      <p>
+                        Send HTML emails inline images and attachments.
+                      <br><br>
+                      <strong>Note: </strong>Document Management API is required for this add-on.
+                      </p>
+                    </mat-card-content>
+                  </mat-card>
+                  <mat-card [ngClass]="{'add-on-item': true, 'selected': !!wizardForm.get('emailTemplateBuilder').value}" fxFlex.gt-sm="30" fxFlex="45">
+                    <mat-card-header>
+                      <mat-card-title>
+                        <mat-checkbox formControlName="emailTemplateBuilder">Email Template Builder</mat-checkbox>
+                      </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="add-on-image-container">
+                        <img mat-card-image src="/assets/images/api.png">
+                      </div>
+                      <p>
+                        Build email templates with merge fields, data sources and attachments.
+                      </p>
+                    </mat-card-content>
+                  </mat-card>
+                  <mat-card 
+                    [ngClass]="{'add-on-item': true, 'selected': !!wizardForm.get('entityHistory').value}"
+                    fxFlex.gt-sm="30" fxFlex="45"
+                    *ngIf="wizardForm.controls.authInfoFormGroup.value?.authenticationType != 'NONE'">
+                    <mat-card-header>
+                      <mat-card-title>
+                        <mat-checkbox formControlName="entityHistory">Entity Audit</mat-checkbox>
+                      </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="add-on-image-container">
+                        <img mat-card-image src="/assets/images/entity_audit.png">
+                      </div>
+                      <p>
+                        Track changes to the properties of application’s entities.
+                      </p>
+                    </mat-card-content>
+                  </mat-card>
+                  <mat-card 
+                    [ngClass]="{'add-on-item': true, 'selected': !!wizardForm.get('auditTrail').value}"
+                    fxFlex.gt-sm="30" fxFlex="45"
+                    *ngIf="wizardForm.controls.authInfoFormGroup.value?.authenticationType != 'NONE'">
+                    <mat-card-header>
+                      <mat-card-title>
+                        <mat-checkbox formControlName="auditTrail">User Audit</mat-checkbox>
+                      </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="add-on-image-container">
+                        <img mat-card-image src="/assets/images/entity_audit.png">
+                      </div>
+                      <p>
+                        Track API history of the application.
+                      </p>
+                    </mat-card-content>
+                  </mat-card>
+                  <mat-card 
+                    *ngIf="wizardForm.get('firstFormGroup').value?.generationType !== 'backend'"
+                    [ngClass]="{'add-on-item': true, 'selected': !!wizardForm.get('internationalization').value}" fxFlex.gt-sm="30" fxFlex="45">
+                    <mat-card-header>
+                      <mat-card-title>
+                        <mat-checkbox formControlName="internationalization">Internationalization</mat-checkbox>
+                      </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="add-on-image-container">
+                        <img mat-card-image src="/assets/images/internationalization.png">
+                      </div>
+                      <p>
+                        Provide application UI in languages other than the default U.S. English.
+                      </p>
+                    </mat-card-content>
+                  </mat-card>
+                  <mat-card
+                    [ngClass]="{'add-on-item': true, 'selected': !!wizardForm.get('reporting').value}"
+                    fxFlex.gt-sm="30" fxFlex="45" 
+                    *ngIf="wizardForm.controls.authInfoFormGroup.value?.authenticationType != 'NONE' && 
+                    wizardForm.get('firstFormGroup').value?.generationType !== 'backend'">
+                    <mat-card-header>
+                      <mat-card-title>
+                        <mat-checkbox formControlName="reporting">Reporting</mat-checkbox>
+                      </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="add-on-image-container">
+                        <img mat-card-image src="/assets/images/reporting.png">
+                      </div>
+                      <p>
+                        Create adhoc reports and dashboards.
+                      </p>
+                    </mat-card-content>
+                  </mat-card>
+                  <mat-card 
+                    *ngIf="wizardForm.get('firstFormGroup').value?.generationType !== 'backend'"
+                    [ngClass]="{'add-on-item': true, 'selected': !!wizardForm.get('scheduler').value}"
+                    fxFlex.gt-sm="30" fxFlex="45">
+                    <mat-card-header>
+                      <mat-card-title>
+                        <mat-checkbox formControlName="scheduler">Scheduler</mat-checkbox>
+                      </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="add-on-image-container">
+                        <img mat-card-image src="/assets/images/scheduler.png">
+                      </div>
+                      <p>
+                        Create jobs and trigger them on a schdule.
+                      </p>
+                    </mat-card-content>
+                  </mat-card>
+                  <mat-card 
+                    [ngClass]="{'add-on-item': true, 'selected': !!wizardForm.get('registration').value}" 
+                    fxFlex.gt-sm="30"
+                    fxFlex="45"
+                    *ngIf="wizardForm.get('authInfoFormGroup')?.get('authenticationType')?.value == 'DATABASE' && 
+                    wizardForm.get('firstFormGroup').value?.generationType !== 'backend'">
+                  <!-- <mat-card 
+                    [ngClass]="{'add-on-item': true, 'selected': !!wizardForm.get('registration').value}" 
+                    fxFlex.gt-sm="30"
+                    fxFlex.lt-md="45"
+                    *ngIf="wizardForm.controls.authInfoFormGroup.value?.authenticationType == 'DATABASE'"> -->
+                    <mat-card-header>
+                      <mat-card-title>
+                        <mat-checkbox [disabled]="wizardForm.get('secondFormGroup').get('dbInfo').value == 'sample'" formControlName="registration">User Registration</mat-checkbox>
+                      </mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="add-on-image-container">
+                        <img mat-card-image src="/assets/images/registration.png">
+                      </div>
+                      <p>
+                        Allow users to self-register to the application.
+                      </p>
+                    </mat-card-content>
+                  </mat-card>
+                </div>
+              </mat-card-content>
+              <mat-card-actions>
+                <div class="mate-form-control">
+                  <button mat-raised-button color="primary" routerLink="/fastcode/home">Cancel</button>
+                  <button color="primary" mat-raised-button matStepperPrevious>Back</button>
+                  <!-- <button *ngIf="wizardDetails.repositoryName && wizardDetails.upgrade != 'true'" mat-raised-button
+                  type="button" (click)="generateCodeGit()">Generate on git</button>
+                <button *ngIf="wizardDetails.repositoryName && wizardDetails.upgrade == 'true'" mat-raised-button
+                  type="button" (click)="generateCodeGit()">Upgrade on git</button> -->
+                  <button color="primary" mat-raised-button matStepperNext>Next</button>
+                  <button
+                    color="accent"
+                    class="skip-generate-btn"
+                    mat-raised-button
+                    *ngIf="wizardForm.get('authInfoFormGroup').value?.isuserTable != 'yes'"
+                    (click)="skipRemainingStepsAndGenerateCode()">
+                    Skip & Generate
+                  </button>
+                  <!-- <button color="primary" mat-raised-button type="button"
+                    (click)="generateCode()">{{wizardDetails.upgrade != 'true'? 'Generate': 'Update'}}</button> -->
+                </div>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        </div>
+      </mat-step>
+
+      <mat-step formGroupName="thirdFormGroup" *ngIf="
+        ( wizardForm.get('authInfoFormGroup')?.get('isuserTable')?.value == 'yes' && 
+        !wizardForm.get('firstFormGroup').value?.upgrade ) 
+        || 
+        ( getIsEmailConfirmedMapping &&
+          !!wizardForm.get('registration').value
+        )"
+        (click)="stepperSelectedIndex = 4" [ngClass]="{'active' : stepperSelectedIndex == 4}"
+        [stepControl]="wizardForm.get('thirdFormGroup')" [editable]="editable">
+        <ng-template matStepLabel>Authentication Table Mapping</ng-template>
+        <app-stepthree [stepperForm]="wizardForm" [wizardDetails]="wizardDetails" [authTable]="authTable" (completeAuthTableMapping)="submitForm3()"
+          (generateCode)="skipRemainingStepsAndGenerateCode()" [getIsEmailConfirmedMapping]="getIsEmailConfirmedMapping"></app-stepthree>
+      </mat-step>
+
+      <mat-step *ngIf="descFieldTables && descFieldTables.length > 0" (click)="stepperSelectedIndex = 5"
+        [ngClass]="{'active' : stepperSelectedIndex == 5}" [editable]="editable">
+        <ng-template matStepLabel>Descriptive Fields (Optional)</ng-template>
+        <!-- <app-stepfour
+        *ngIf="
+          (!wizardForm.get('firstFormGroup').value?.upgrade && wizardForm.get('firstFormGroup').value?.generationType == 'all' && stepperSelectedIndex == 5) ||
+          (wizardForm.get('firstFormGroup').value?.upgrade && wizardForm.get('firstFormGroup').value?.generationType == 'all' && stepperSelectedIndex == 4) ||
+          (!wizardForm.get('firstFormGroup').value?.upgrade && wizardForm.get('firstFormGroup').value?.generationType == 'backend' && stepperSelectedIndex == 3) ||
+          (wizardForm.get('firstFormGroup').value?.upgrade && wizardForm.get('firstFormGroup').value?.generationType == 'backend' && stepperSelectedIndex == 2)
+          " -->
+        <app-stepfour [stepperForm]="wizardForm" [completed]="fourthFormGroup.completed" [wizardDetails]="wizardDetails"
+          (updateStepCompleteness)="updateStepCompleteness($event)"
+          (generateCode)="skipRemainingStepsAndGenerateCode()"></app-stepfour>
+      </mat-step>
+
+
+      <mat-step *ngIf="deletedTables?.length > 0" (click)="stepperSelectedIndex = 2" [ngClass]="{'active' : stepperSelectedIndex == 2}"
+        [editable]="editable">
+        <ng-template matStepLabel>Delete extended classes (Optional)</ng-template>
+        <app-select-deleted-entities [stepperForm]="wizardForm" [entities]="deletedTables"
+          (generateCode)="skipRemainingStepsAndGenerateCode()"></app-select-deleted-entities>
+      </mat-step>
+
+      <mat-step *ngIf="wizardForm.get('firstFormGroup').value?.generationType == 'all'"
+        (click)="stepperSelectedIndex = 2" [ngClass]="{'active' : stepperSelectedIndex == 2}" [editable]="editable">
+        <ng-template matStepLabel>Code Generation Options (Optional)</ng-template>
+        <!-- <fc-select-frontend-entities (completeSelectEntitiesStep)="completeSelectEntitiesForFrontend()"
+          [stepperForm]="wizardForm" [wizardDetails]="wizardDetails"
+          (generateCode)="skipRemainingStepsAndGenerateCode()">
+        </fc-select-frontend-entities> -->
+        <app-select-entity (completeSelectEntitiesStep)="selectEntitiesForFrontend()"
+        [stepperForm]="wizardForm" [wizardDetails]="wizardDetails"
+        (generateCode)="skipRemainingStepsAndGenerateCode()"></app-select-entity>
+      </mat-step>
+
+      <mat-step *ngIf="wizardForm.get('firstFormGroup').value?.generationType == 'all'"
+        (click)="stepperSelectedIndex = 3" [ngClass]="{'active' : stepperSelectedIndex == 3}" [editable]="editable">
+        <ng-template matStepLabel>Fields Selection for Front-end (Optional)</ng-template>
+        <fc-select-frontend-fields [appId]="appId" [stepperForm]="wizardForm" [wizardDetails]="wizardDetails"
+          [excludedEntities]="wizardForm.get('excludeEntitiesForFrontendComponent').value" 
+          (completeSelectFieldsStep)="completeSelectFieldsForFrontend()"
+          (generateCode)="skipRemainingStepsAndGenerateCode()">
+        </fc-select-frontend-fields>
+      </mat-step>
+
+      <mat-step [editable]="editable" (click)="stepperSelectedIndex = 7"
+        [ngClass]="{'active' : stepperSelectedIndex == 7}">
+        <ng-template matStepLabel>Application Generation</ng-template>
+        <!-- <mat-spinner *ngIf="generatingApp" class="custom-spinner" diameter="70"></mat-spinner>
+        <span *ngIf="generatingApp" class="custom-spinner-text">Generating the application...</span>
+        <h2 *ngIf="!generatingApp" class="generated-message">{{generatedMessage}}</h2> -->
+        <mat-card>
+          <div fxLayout>
+            <div class="progress-step-container" fxFlex = 70>
+              <div *ngFor="let st of codegenSteps" [ngClass]="st.class">
+                <div class="step">
+                  <mat-icon *ngIf="st.status == 'completed' || st.status == 'failed'">{{st.icon}}</mat-icon>
+                  <mat-spinner *ngIf="st.status == 'running'"></mat-spinner>
+                  <mat-label class="label">{{st.label}}</mat-label><br />
+                </div>
+                <mat-label class="error-message" *ngIf="st.error">{{st.error}}</mat-label>
+                <span *ngIf="st.status === 'failed' && st.stepName === 'committingToGit' && st.subType == 'Conflicts'" (click)="conflictDetails()" class="link">View Details</span>
+              </div>
+            </div>
+            <div fxFlex= 30 *ngIf="statsObj && statsObj.codeCountBackend" class="notifier">
+              <mat-card>
+                <div class="generationNotifier">
+                  <ul>
+                    <li><mat-icon>arrow_forward_ios</mat-icon>
+                      {{statsObj['codeCountFrontend'] | number:'1.0':'en-US'}} lines of code will be generated for front-end
+                    </li>
+                    <li><mat-icon>arrow_forward_ios</mat-icon>
+                      {{statsObj['noOfUnitTestsFrontend'] | number:'1.0':'en-US'}} unit tests will be generated for the front-end UI
+                    </li>
+                    <li><mat-icon>arrow_forward_ios</mat-icon>
+                      {{statsObj['noOfIntegrationTestsFrontend'] | number:'1.0':'en-US'}} integration tests will be generated for the front-end UI
+                    </li>
+                    <li><mat-icon>arrow_forward_ios</mat-icon>
+                      {{statsObj['codeCountBackend'] | number:'1.0':'en-US'}} lines of code will be generated for the back-end API
+                    </li>
+                    <li><mat-icon>arrow_forward_ios</mat-icon>
+                      {{statsObj['noOfUnitTestsBackend'] | number:'1.0':'en-US'}} unit tests will be generated for the back-end API
+                    </li>
+                    <li><mat-icon>arrow_forward_ios</mat-icon>
+                      {{statsObj['noOfIntegrationTestsBackend'] | number:'1.0':'en-US'}} integration tests will be generated for the back-end API
+                    </li>
+                  </ul>
+                </div>
+              </mat-card>
+            </div>
+        </div>
+        </mat-card>
+        <h2 *ngIf="!generatingApp" class="generated-message">{{generatedMessage}}</h2>
+
+        <div *ngIf="!generatingApp" class="mate-form-control">
+          <button color="primary" mat-raised-button routerLink="/fastcode/home">Go back to Home</button>
+        </div>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+</div>

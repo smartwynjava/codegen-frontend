@@ -1,0 +1,78 @@
+<div class="mate-form-container">
+    <!-- <ng-container *ngIf="keys">
+      <mat-spinner class="custom-spinner" diameter="60"></mat-spinner>
+    </ng-container> -->
+    <ng-container>
+        <mat-card>
+            <mat-card-header class="column_header">
+                <mat-card-title>Field Ordering</mat-card-title>
+                <button color="primary" mat-raised-button (click)="getPreview()">Preview</button>
+            </mat-card-header>
+            <mat-card-content class="mat_card_content">
+                <p class="add-on-description">
+                    For each entity, please select a field that will be used to
+                </p>
+                <div class="h100" fxLayout="row">
+                    <div class="code-left-col" fxFlex="25">
+                        <h3>Tables</h3>
+                        <div class="step-list-container">
+                            <ul>
+                                <mat-selection-list role="list" style="max-height: 250px;" [multiple]="false">
+                                    <ng-container *ngFor="let tableRow of keys;">
+                                        <mat-list-item class="tablelist " role="listitem" (click)="showFields(tableRow)"
+                                            class="listTableName" value="tableRow" [class.active_element]="tableRow==dis">
+                                            {{tableRow}}
+                                        </mat-list-item>
+                                    </ng-container>
+                                </mat-selection-list>
+                            </ul>
+                        </div>
+                    </div>
+                    <div fxFlex="75"  *ngIf="dis!=null">
+
+                        <!-- <h3>{{dis | titlecase}}</h3> -->
+                        <div class="headings" fxLayout='row'>
+                            <h6  class="top" fxFlex='50'>Order on list screen</h6>
+                            <h6 class="createOrder top" fxFlex='50'>Order on create and details screen</h6>
+                        </div>
+                        
+                        <div class="step-list-container formId">
+                            <!-- <ng-container *ngIf="!columnsFecthed">
+                          <mat-spinner class="custom-spinner" diameter="50"></mat-spinner>
+                        </ng-container>
+                        <ng-container *ngIf="columnsFecthed">
+                            </ng-container> -->
+                           
+                            <div cdkDropList class="example-list" (cdkDropListDropped)="drop($event)" fxFlex="50">
+                                
+                                <div class="example-box" *ngFor="let move of tableData[dis]" cdkDrag>
+                                    <div class="example-custom-placeholder" *cdkDragPlaceholder></div>
+                                    {{move.fieldName}}
+                                </div>
+                            </div>
+                            <div cdkDropList class="example-list  example-list1 " (cdkDropListDropped)="drop2($event) " fxFlex="50">
+                                <div #super class="example-box" *ngFor="let move of tableData2[dis]" cdkDrag>
+                                    <div class="example-custom-placeholder" *cdkDragPlaceholder></div>
+                                    {{move.fieldName}}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </mat-card-content>
+            <mat-error *ngIf="!completed">
+                For each entity, please select a field to describe it.
+            </mat-error>
+            <mat-card-actions>
+                <div class="mate-form-control">
+                    <button color="primary" mat-raised-button routerLink="/fastcode/home">Cancel</button>
+                    <button color="primary" mat-raised-button matStepperPrevious>Back</button>
+                    <button color="primary" [disabled]="!completed" mat-raised-button matStepperNext>Next</button>
+                    <button color="accent" mat-raised-button (click)="generate()" class="skip-generate-btn">Skip &
+                        Generate</button>
+                </div>
+            </mat-card-actions>
+        </mat-card>
+    </ng-container>
+</div>

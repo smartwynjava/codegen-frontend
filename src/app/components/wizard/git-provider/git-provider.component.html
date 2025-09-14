@@ -1,0 +1,90 @@
+<div *ngIf="(gitConfig.githubAvailable && githubConfigured) || (gitConfig.gitlabAvailable && gitlabConfigured)">
+    <div class="mate-form-control form-fields">
+        <mat-form-field>
+            <mat-select placeholder="Select the Git provider" id="selectedGitProvider"
+                (ngModelChange)="refreshGitCompanyListByGitProvider($event)" [(ngModel)]="data.selectedGitProvider"
+                name="data.selectedGitProvider" [disabled]="isRefreshing()">
+                <mat-option *ngFor="let provider of data.availableGitProviders" value="{{provider}}">{{provider}}
+                </mat-option>
+            </mat-select>
+            <button *ngIf="data.selectedGitProvider"
+                        matSuffix
+                        mat-icon-button
+                        class="clear-btn"
+                        (click)="clearProvider($event)">
+                <mat-icon matSuffix>close</mat-icon>
+            </button>
+        </mat-form-field>
+    </div>
+    <!-- <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <div class="form-group">
+                    <label for="selectedGitProvider">Select the Git provider:</label>
+                    <select id="selectedGitProvider" (ngModelChange)="refreshGitCompanyListByGitProvider($event)"
+                        [(ngModel)]="data.selectedGitProvider" name="data.selectedGitProvider" class="form-control"
+                        [disabled]="isRefreshing()">
+                        <option *ngFor="let provider of data.availableGitProviders">{{provider}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!-- <div class="container"> -->
+    <!-- <div class="row"> -->
+    <div class="mate-form-control form-fields" *ngIf="data.selectedGitProvider">
+        <mat-form-field  [class.sync-field]="!upgrade">
+            <mat-select placeholder="Select the {{data.selectedGitProvider}} organization" id="gitCompany" (ngModelChange)="updateGitProjectList($event)"
+                [(ngModel)]="data.selectedGitCompany" name="data.selectedGitCompany" [disabled]="isRefreshing()">
+                <mat-option *ngFor="let company of data.gitCompanies" value="{{company.name}}">{{company.name}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div *ngIf="!upgrade" class="sync-button">
+            <button color="accent" (click)="refreshGitCompanyListByGitProvider(data.selectedGitProvider)" mat-raised-button>
+                <mat-icon>sync</mat-icon>
+            </button>
+        </div>
+    </div>
+    <!-- <div class="col-md-5">
+                <div class="form-group">
+                    <label for="gitCompany">Select the company:</label>
+                    <select id="gitCompany" [(ngModel)]="data.selectedGitCompany" name="gitCompany" class="form-control"
+                        #ctrl="ngModel" (ngModelChange)="updateGitProjectList($event)"
+                        [disabled]="data.gitProjectListRefresh">
+                        <option *ngFor="let company of data.gitCompanies">{{company.name}}</option>
+                    </select>
+                </div>
+            </div> -->
+    <ng-container *ngIf="upgrade && data.selectedGitProvider">
+        <div class="mate-form-control form-fields">
+            <mat-form-field  [class.sync-field]="upgrade">
+                <mat-select placeholder="{{data.selectedGitProvider}} repository" id="selectedGitProvider"
+                    (ngModelChange)="updateSelectedGitRepository($event)" [(ngModel)]="data.selectedGitRepository"
+                    name="data.selectedGitProvider" [disabled]="isRefreshing()">
+                    <mat-option *ngFor="let project of data.gitProjects" value="{{project}}">{{project}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <div *ngIf="upgrade" class="sync-button">
+                <button (click)="refreshGitProjectList()" color="accent" mat-raised-button>
+                    <mat-icon>sync</mat-icon>
+                </button>
+            </div>
+
+        </div>
+        <!-- <div class="col-md-5">
+                    <div class="form-group">
+                        <label for="gitRepository">Git repository</label>
+                        <select id="gitRepository" (ngModelChange)="updateSelectedGitRepository($event)"
+                            [(ngModel)]="data.selectedGitRepository" name="gitRepository" class="form-control"
+                            #ctrl="ngModel" [disabled]="isRefreshing()">
+                            <option *ngFor="let project of data.gitProjects">{{project}}</option>
+                        </select>
+                    </div>
+                </div> -->
+
+    </ng-container>
+    <!-- </div> -->
+    <!-- </div> -->
+</div>

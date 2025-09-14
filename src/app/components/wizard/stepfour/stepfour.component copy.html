@@ -1,0 +1,63 @@
+<div class="mate-form-container">
+    <ng-container *ngIf="!tablesFecthed">
+       <mat-spinner class="custom-spinner" diameter="60"></mat-spinner>
+    </ng-container>
+    <ng-container *ngIf="tablesFecthed">
+       <mat-card>
+            <mat-card-header class="descriptiveHeader_title">
+                <mat-card-title>Select Descriptive Fields</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="mat_card_content">
+                <mat-drawer-container class="tables_columns-container">
+                    <mat-drawer mode="side" opened>
+                        <mat-card-header>
+                            <mat-card-title>Tables</mat-card-title>
+                        </mat-card-header>
+                        <mat-list role="list">
+                            <ng-container *ngFor="let tableRow of tablesList; let tableIndex = index">
+                              <mat-list-item role="listitem"
+                                (click)="currTableIndex=tableIndex; getColumnsbyTableName(tableRow)"
+                                class="listTableName" [ngClass]="{'active_element': (currTableIndex== tableIndex)}">
+                                {{tableRow}}
+                              </mat-list-item>
+                            </ng-container>
+                        </mat-list>
+                    </mat-drawer>
+                    <mat-drawer-content>
+                        <mat-card-header class="column_header">
+                            <mat-card-title>Columns</mat-card-title>
+                        </mat-card-header>
+                        <ng-container *ngIf="!columnsFecthed">
+                            <mat-spinner class="custom-spinner" diameter="50"></mat-spinner>
+                        </ng-container>
+                        <ng-container *ngIf="this.columnsFecthed">
+                            <table mat-table [dataSource]="columnsList">
+                                <ng-container [matColumnDef]="column" *ngFor="let column of displayedColumns">
+                                    <th mat-header-cell *matHeaderCellDef>
+                                        {{column}}
+                                    </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <ng-container *ngIf="(column==='Name')">
+                                            <mat-checkbox #descriptivecol="matCheckbox" [checked]="this['selected'+currTableIndex] === element.fieldName" (change)="this['selected'+currTableIndex] = element.fieldName; changeDescriptiveFileds(descriptivecol.checked,tablesList[currTableIndex],element.fieldName)" name="{{element.fieldName}}">{{element.fieldName}}</mat-checkbox>
+                                        </ng-container>
+                                        <ng-container *ngIf="(column==='Type')">
+                                            {{element.fieldType}}
+                                        </ng-container>
+                                    </td>
+                                </ng-container>
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+                        </ng-container>
+                    </mat-drawer-content>
+                </mat-drawer-container>
+            </mat-card-content>
+            <mat-card-actions>
+            <div class="mate-form-control">
+                <button mat-raised-button matStepperPrevious>Back</button>
+                <button mat-raised-button matStepperNext>Next</button>
+            </div>
+            </mat-card-actions>
+       </mat-card>
+    </ng-container>
+ </div>

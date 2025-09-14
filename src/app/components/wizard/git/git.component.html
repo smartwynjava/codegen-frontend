@@ -1,0 +1,181 @@
+<div class="mate-container">
+  <div class="card-container">
+    <button class="back-btn" mat-raised-button color="accent" (click)="back()">
+      <mat-icon>arrow_back</mat-icon>&nbsp;Back
+    </button>
+    <mat-card class="card" *ngIf="gitConfig.githubAvailable">
+      <h2>
+        <mat-icon>settings</mat-icon>&nbsp;<span>GitHub configuration</span>
+      </h2>
+      <p>
+        <!-- fastCode will create applications on your account, using <a routerLink="/fastcode/home">the online
+          application
+          generator</a>.It will read basic user data like username, organizations and project list -->
+        Please authorize fastCode to access your GitHub account. Once authorized, fastCode will create repositories in
+        your GitHub account and store generated applications in these repositories.
+      </p>
+
+
+      <p>
+        <br>
+        <b>Note:</b>
+        <i> You can revoke fastCode from accessing your account at any time from your <a
+            href="{{gitConfig.githubHost}}/settings/applications">GitHub</a>
+          settings.</i>
+      </p>
+      <p class="text-center" *ngIf="!githubConfigured">
+        <a mat-raised-button color="primary"
+          href="{{gitConfig.githubHost}}/login/oauth/authorize?scope=user,repo,delete_repo&client_id={{gitConfig.githubClientId}}">
+          <span>
+            &nbsp;Authorize GitHub
+          </span>
+        </a>
+      </p>
+      <p *ngIf="githubConfigured">
+        fastCode is already authorized, <a
+          href="{{gitConfig.githubHost}}/login/oauth/authorize?scope=user,repo&client_id={{gitConfig.githubClientId}}">
+          click here</a> to re-synchronize your GitHub account
+      </p>
+      <p class="text-center" *ngIf="githubConfigured">
+        <button mat-raised-button color="primary" (click)="removeGitAccount('github')">Remove GitHub Account</button>
+      </p>
+    </mat-card>
+
+    <mat-card class="card" *ngIf="gitConfig.gitlabAvailable">
+      <h2>
+        <mat-icon>settings</mat-icon>&nbsp;<span>GitLab configuration</span>
+      </h2>
+      <p>
+        Please authorize fastCode to access your organization's GitLab account. Once authorized, fastCode will create repositories in
+        your selected organization’s account and store generated applications in these repositories.
+      </p>
+
+      <p>
+        <br>
+        <b>Note:</b>
+        <i>You can revoke fastCode from accessing your organization's account at any time from your <a
+            href="{{gitConfig.gitlabHost}}/profile/applications">GitLab</a>
+          settings.</i>
+      </p>
+
+      <p *ngIf="gitlabConfigured">
+        fastCode is already authorized, <a
+          href="{{gitConfig.gitlabHost}}/oauth/authorize?client_id={{gitConfig.gitlabClientId}}&redirect_uri={{gitConfig.gitlabRedirectUri}}&response_type=code">
+          click here</a> to re-synchronize your GitLab account
+      </p>
+
+      <p class="text-center" *ngIf="!gitlabConfigured">
+        <a mat-raised-button color="primary"
+          href="{{gitConfig.gitlabHost}}/oauth/authorize?client_id={{gitConfig.gitlabClientId}}&redirect_uri={{gitConfig.gitlabRedirectUri}}&response_type=code"
+          role="button">
+          <span>
+            &nbsp;Authorize GitLab
+          </span>
+        </a>
+      </p>
+
+      <p class="text-center" *ngIf="gitlabConfigured">
+        <button mat-raised-button color="primary" (click)="removeGitAccount('gitlab')">Remove GitLab Account</button>
+      </p>
+    </mat-card>
+
+    <mat-card class="card" *ngIf="!gitConfig.githubAvailable && !gitConfig.gitlabAvailable">
+      <h2>
+        <fa-icon [icon]="'wrench'"></fa-icon>&nbsp;<span>No GitHub or GitLab configuration available</span>
+      </h2>
+
+      This fastCode Online instance is not configured with GitHub or GitLab, so you cannot generate applications on
+      those services.
+      <p>
+        If you want to use GitHub or GitLab with fastCode Online, please contact your system administrator.
+      </p>
+    </mat-card>
+
+    <mat-card class="card" *ngIf="canReadOrganizationConfig">
+     <h2>Coder Organization Configuration</h2>
+     <form [formGroup]="coderOrganizationConfigForm" (ngSubmit)='saveCoderOrganizationConfig()'>
+       <div fxLayout='column'>
+        <div fxFlex='100' fxLayoutGap="20px">
+          <mat-form-field class="example-full-width" fxFlex=50>
+            <mat-label>Auto Off Threshold</mat-label>
+            <input matInput type="number" formControlName='autoOffThreshold'>
+           </mat-form-field>
+          <mat-form-field class="example-full-width" fxFlex=50>
+            <mat-label>Cpu Provisioning Rate
+            </mat-label>
+            <input matInput type="number" formControlName='cpuProvisioningRate'>
+           </mat-form-field>
+        </div>
+        <div fxFlex='100' fxLayoutGap="20px">
+
+          <mat-form-field class="example-full-width" fxFlex='50'>
+            <mat-label>Memory Provisioning Rate</mat-label>
+            <input matInput type="number" formControlName='memoryProvisioningRate'>
+          </mat-form-field>
+          <mat-form-field class="example-full-width" fxFlex='50'>
+            <mat-label>Description
+            </mat-label>
+            <textarea  matInput formControlName='description' rows="2">
+            </textarea>
+          </mat-form-field>
+        </div>
+       </div>
+        <button
+          color='primary'
+          mat-raised-button
+          [disabled]="!canUpdateOrganizationConfig"
+          type="submit"
+          style="float: right; margin-right: 10px;">Save</button>
+      </form>
+    </mat-card>
+
+    
+
+    <mat-card class="card" *ngIf="canReadWorkspaceConfig">
+     <h2>Coder Workspace Configuration</h2>
+     <form [formGroup]="coderWorkspaceConfigForm" (ngSubmit)='saveCoderWorkspaceConfig()' >
+       <div fxLayout='column'>
+        <div fxFlex='100' fxLayoutGap="20px">
+          <mat-form-field class="example-full-width" fxFlex='50'>
+            <mat-label>Cpu Cores</mat-label>
+            <input matInput type="number" formControlName='cpuCores'>
+           </mat-form-field>
+          <mat-form-field class="example-full-width"  fxFlex='50'>
+            <mat-label>Disk GB
+            </mat-label>
+            <input matInput type="number" formControlName='diskGb'> 
+           </mat-form-field>
+        </div>
+        <div fxFlex='100' fxLayoutGap="20px">
+
+          <mat-form-field class="example-full-width"  fxFlex="50">
+            <mat-label>Gpus
+            </mat-label>
+            <input matInput type="number" formControlName='gpus'>
+          </mat-form-field>
+          <mat-form-field class="example-full-width" fxFlex="50">
+            <mat-label>Memory GB</mat-label>
+            <input matInput type="number" formControlName='memoryGb' >
+          </mat-form-field>
+        </div>
+          <ng-container >
+          <mat-checkbox formControlName='useContainerVm' >Use Container VM</mat-checkbox>
+        </ng-container>
+        <ng-container>
+          <mat-checkbox formControlName='autostartEnabled'>Autostart Enabled</mat-checkbox>
+        </ng-container>
+       </div>
+        <button 
+          color="primary"
+          mat-raised-button
+          type="submit"
+          [disabled]="!canUpdateWorkspaceConfig"
+          style="float: right; margin-right: 10px;">Save</button>
+      </form>
+    </mat-card>
+
+
+
+
+  </div>
+</div>

@@ -1,0 +1,328 @@
+// Left bar scss
+.left-slide-bar {
+  height: 100%;
+  position: relative;
+  display: flex;
+
+  .file-option-area {
+    width: 104px;
+    border-right: 1px solid #e9e8ed;
+    .file-options-wrap {
+      width: 100%;
+      display: block;
+      padding-top: 50px;
+      li.active {
+        &:before {
+          content: "";
+          position: absolute;
+          // background: #027afd;
+          background: #f58338;
+          height: 100%;
+          width: 6px;
+          left: 0;
+          border-radius: 3px !important;
+          overflow: hidden;
+        }
+      }
+      li {
+        position: relative;
+        margin-bottom: 20px;
+        padding-left: 25px;
+        line-height: 1;
+        a {
+          display: block;
+        }
+        .icon-span {
+          width: 52px;
+          height: 53px;
+          display: inline-block;
+          border-radius: 100px;
+          position: relative;
+          &:hover {
+            background-color: #eaeaee;
+          }
+          img {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            max-width: 19px;
+          }
+        }
+      }
+    }
+  }
+}
+.toggle-nav-left.active-bg .icon-span {
+  background-color: #eaeaee;
+}
+.project-list-box {
+  width: 281px;
+  overflow: hidden;
+  box-shadow: 0px 3px 13px 0 rgba(0, 0, 0, 0.01);
+  position: absolute;
+  // left: 70px;
+  height: 100%;
+  filter: drop-shadow(0px 1px 0px #dbf5f0);
+  background-color: #f2fbfd;
+  //background-color: #ffffff;
+  z-index: 999;
+  .c-new-project {
+    position: relative;
+    padding: 20px 15px 0;
+  }
+  .add-p-new {
+    background: transparent;
+    border: 0;
+    width: 100%;
+    position: relative;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: capitalize;
+    color: #14434e;
+    // color: #000;
+    span {
+      position: absolute;
+      right: 0;
+      top: 0;
+      img {
+        max-width: 13px;
+      }
+    }
+  }
+  .current-project {
+    min-width: 281px;
+  }
+  .project-list-wrap {
+    li {
+      padding: 15px 15px;
+      border: 2px solid #dbf5f0;
+      //   border-bottom: 1px solid #e9e8ed;
+      &:hover {
+        // background: #eaeaee;
+        background: #daf0f4;
+        transition: all 0.2s;
+      }
+      &:last-child {
+        border-top: none;
+      }
+      a {
+        display: block;
+      }
+      span {
+        font-size: 16px;
+        font-weight: 500;
+        color: #606a7f;
+        position: relative;
+        padding-left: 30px;
+        display: inline-block;
+        word-break: break-all;
+        text-transform: capitalize;
+        padding-right: 15px;
+        &:before {
+          content: "";
+          display: block;
+          background: url(assets/images/File-icon-new.png);
+          width: 15px;
+          height: 17px;
+          position: absolute;
+          left: 0;
+          background-size: 13px;
+          background-repeat: no-repeat;
+          top: 2.7px;
+        }
+      }
+    }
+  }
+}
+.left-slide-bar .active-bg {
+  left: 0;
+
+}
+.left-slide-bar .active-bg img {
+  transform: rotate(180deg);
+}
+.active-right img {
+
+  transform: unset !important;
+}
+.closebtn {
+  transition: all 0.3s ease-in;
+  background: transparent;
+  border: 0;
+  position: absolute;
+  top: 10px;
+  z-index: 99;
+  left: 281px;
+  right: 0;
+  width: 32px;
+  height: 31px;
+  //   background-color: #0567d1;
+  background-image: linear-gradient(-90deg, #ff6e04 0%, #f58338 100%);
+  border-bottom-right-radius: 4px;
+  border-top-right-radius: 4px;
+  img {
+    max-width: 7px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    bottom: 0;
+  }
+}
+
+.closebtn.active {
+  img {
+    transform: rotate(180deg);
+  }
+}
+
+// end
+
+// Right bar scss
+.right-side-bar {
+  position: relative;
+  // background-color: #ffffff;
+  background-color: #f2fbfd;
+  border: 1px solid #dbf5f0;
+  height: 100%;
+  .tab-wrap {
+    width: 380px;
+  }
+  #vd-nav-right {
+    width: 380px;
+  }
+  .closebtn {
+    left: -32px;
+    border-bottom-left-radius: 4px;
+    border-top-left-radius: 4px;
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .closebtn img {
+    transform: rotate(180deg);
+  }
+  .active img {
+    transform: unset;
+  }
+  .search-box {
+    margin-top: 0;
+    border-top: 0;
+    .search-form {
+      padding: 0 30px;
+    }
+  }
+  // Tool scss
+  .ui-elements {
+    clear: both;
+    overflow: hidden;
+    .smooth-dnd-draggable-wrapper {
+      width: calc(90% / 2);
+      float: left;
+      margin-right: 22px;
+      margin-bottom: 15px;
+      &:nth-child(2n) {
+        margin-right: 0;
+      }
+    }
+    li {
+      // width: calc(88%/2);
+      // float: left;
+      // margin-bottom: 40px;
+      // margin-right: 35px;
+      // &:nth-child(2n) {
+      // 	margin-right: 0;
+      // }
+      .dragdraggable-box {
+        min-width: 100%;
+        height: 114px;
+        border-radius: 4px;
+        background-color: #dff4f7;
+        padding: 15px;
+        display: table;
+        figure {
+          text-align: center;
+          min-height: 40px;
+        }
+        span {
+          font-size: 12px;
+          font-weight: 500;
+          text-align: center;
+          color: #999999;
+          display: block;
+        }
+      }
+    }
+    .dragdraggable-box.text-tool figure img,
+    .dragdraggable-box.text-tool img {
+      max-width: 36px;
+    }
+
+    .dragdraggable-box.form-tool figure img,
+    .dragdraggable-box.listing-tool figure img,
+    .dragdraggable-box.data-table figure img,
+    .dragdraggable-box.images-tool figure img,
+    .dragdraggable-box.calendar-tool figure img,
+    .dragdraggable-box.breadcrums-tool figure img,
+    .dragdraggable-box.group-box-tool figure img {
+      max-width: 42px;
+    }
+
+    .dragdraggable-box.toggle-tool figure img {
+      max-width: 56px;
+    }
+
+    .dragdraggable-box.grid-tool figure img,
+    .dragdraggable-box.map-tool figure img {
+      max-width: 50px;
+    }
+
+    .dragdraggable-box.button-tool figure img {
+      max-width: 62px;
+    }
+  }
+  // end
+
+  // propertie scss
+
+  .propertie-header {
+    h5 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(0, 0, 0, 0.4);
+      border-bottom: 1px solid #dee2e6;
+      padding: 20px 30px;
+    }
+    .i-icon {
+      display: initial;
+      margin-right: 20px;
+      img {
+        max-width: 36px;
+      }
+    }
+  }
+  .ui-properties-option {
+    .classtogle {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: right;
+      top: 10px;
+      position: relative;
+      flex: 1;
+      img {
+        max-width: 23px;
+      }
+    }
+    .class-name-field {
+      flex: 7;
+    }
+  }
+}
+
+// end

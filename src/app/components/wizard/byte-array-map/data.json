@@ -1,0 +1,38 @@
+tableData={	"T1":[ 
+		{
+			"fieldName": "f1",
+			"isByteField": true		
+		},
+		{
+			"fieldName": "f2",
+			"isByteField":  false
+    }],
+	"T2": [
+		{
+			"fieldName": "f1",
+			"isByteField": true		
+		},
+		{
+			"fieldName": "f2",
+			"isByteField":  false
+    }],
+	"T3": [
+		{
+			"fieldName": "f1",
+			"isByteField": true		
+		},
+		{
+			"fieldName": "f2",
+			"isByteField":  false
+    }],
+	"T4": [
+		{
+			"fieldName": "f1",
+			"isByteField": true		
+		},
+		{
+			"fieldName": "f2",
+			"isByteField":  false
+    }
+]
+}

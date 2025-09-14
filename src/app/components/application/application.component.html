@@ -1,0 +1,67 @@
+<div class="theme-bg full-vh">
+    <div class="container vd-container">
+        <div class="profle-blog">
+            <div class="wraplist--blog">
+                <ng-container *ngFor="let application of applications">
+                    <div class="list-blog-box" *ngIf="!loading">
+                        <div class="blog-wrap white-bg">
+                            <h4 title="{{application?.name}}">{{application?.name || '--'}}
+                            </h4>
+                            <span class="date"><i class="fa fa-clock-o" aria-hidden="true"></i>
+                                {{ (application?.createdDate | date: 'MMM d, y, H:mm')}}</span>
+                            <!-- dateAgo -->
+                            <div class="dropdown">
+                                <button type="button" class="dropdown-toggle" data-toggle="dropdown">
+                                    <i class="material-icons">more_vert</i>
+                                </button>
+                                <div class="dropdown-menu">
+
+                                    <!-- <a *ngIf="application.repositoryName && application.gitCompany" class="dropdown-item" target="_black" href="https://gitpod.io/#https://github.com/{{application.gitCompany}}/{{application.repositoryName}}.git">
+                                        <i class="material-icons">open_in_new</i>
+                                        Open Using Online IDE
+                                    </a> -->
+                                    <a class="dropdown-item" *ngIf="hasEditAppPermission(application)"
+                                        href="javascript:;" (click)="editDetails(application)"><i
+                                            class="material-icons">edit</i>Edit
+                                        Application</a>
+                                    <a class="dropdown-item" *ngIf="hasUpdateAppPermission(application) && application.datasourceType !== 'h2'"
+                                        href="javascript:;" (click)="upgradeApplication(application)"><i
+                                            class="material-icons">upgrade</i>Update
+                                        Application
+                                        <span fcHelp="Re-generate your application in case of any data model changes or to add additional add-ons."></span>
+                                    </a>
+                                    <a class="dropdown-item" *ngIf="isGrantAccessPermission" href="javascript:;"
+                                        (click)="grantAccess(application)"><i class="material-icons">person_add</i>
+                                        Add users
+                                        <span fcHelp="Users will be provided access to the application"></span>
+                                    </a>
+                                    <a class="dropdown-item" *ngIf="isRevokeAccessPermission" href="javascript:;"
+                                        (click)="revokeAccess(application)"><i class="material-icons">clear</i>
+                                        Remove users
+                                        <span fcHelp="Users’ access to the application will be revoked"></span>
+                                    </a>
+                                    <a class="dropdown-item" href="javascript:;"
+                                        (click)="downloadApplication(application)"><i class="material-icons">cloud_download</i>Download</a>
+                                    <a class="dropdown-item" href="javascript:;"
+                                    *ngIf="hasDeleteAppPermission(application)" (click)="delete(application)"><i
+                                        class="material-icons">delete_outline</i>Delete
+                                    Application</a>
+                                </div>
+                            </div>
+                            <div class="info-para">
+                                <p>{{application?.description | slice:0:75}}{{application?.description ? ((application?.description.length > 76) ? '...' : '') : ''}}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+                <div class="no-proj" *ngIf="!loading && !applications.length">
+                    No Applications Found!
+                </div>
+                <section class="small-spinner-container" *ngIf="loading">
+                    <mat-spinner></mat-spinner>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

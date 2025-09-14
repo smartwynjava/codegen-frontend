@@ -1,0 +1,139 @@
+<form class="mate-form-container" [formGroup]="stepperForm">
+  <mat-card>
+    <mat-card-content class="mat_card_content">
+      <div class="mate-form-control form-fields">
+        <jhi-git-provider-alert (configureGitEvent)="configureGit()" [tab]="'generate-application'">
+        </jhi-git-provider-alert>
+        <jhi-git-provider (sharedData)="updateSharedData($event)"
+          [upgrade]="firstFormGroup.get('upgrade').value == 'true'" [gitData]="gitData"></jhi-git-provider>
+      </div>
+      <div *ngIf="firstFormGroup.controls.upgrade.value != 'true' && selectedGitProvider && selectedGitCompany"
+        class="mate-form-control form-fields" formGroupName="firstFormGroup">
+        <mat-form-field>
+          <mat-label fcHelp="{{selectedGitProvider}} Repository Name">{{selectedGitProvider}} Repository Name
+          </mat-label>
+          <input matInput formControlName="repositoryName">
+          <!-- <mat-hint>Ex: sampleApplication</mat-hint> -->
+          <mat-error *ngIf="firstFormGroup.controls.repositoryName.errors?.required">
+            Repository name is required.
+          </mat-error>
+          <mat-error
+            *ngIf="firstFormGroup.controls.repositoryName.errors?.invalidRepository && firstFormGroup.controls.upgrade.value != 'true'">
+            Repository already exists.
+          </mat-error>
+          <mat-error
+            *ngIf="firstFormGroup.controls.repositoryName.errors?.invalidRepository && firstFormGroup.controls.upgrade.value == 'true'">
+            Repository does not exist.
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="mate-form-control form-fields" formGroupName="firstFormGroup">
+        <!-- <mat-form-field [hideRequiredMarker]="hideRequiredMarker"> -->
+        <mat-form-field>
+          <mat-label fcHelp="Will be used as the name of the application directory">Application name
+          </mat-label>
+          <input matInput duplicateName formControlName="name" placeholder="Ex: TestApplication">
+          <!-- <mat-hint>Ex: myTestApp</mat-hint> -->
+          <mat-error *ngIf="firstFormGroup.controls.name.errors?.minlength">
+            Minimum length must be 2.
+          </mat-error>
+          <mat-error *ngIf="firstFormGroup.controls.name.errors?.maxlength">
+            Maximum length should not more than 32.
+          </mat-error>
+          <mat-error *ngIf="firstFormGroup.controls.name.errors?.required">
+            Application name is required.
+          </mat-error>
+          <mat-error *ngIf="firstFormGroup.controls.name.errors?.pattern">
+            Invalid application name.
+          </mat-error>
+          <mat-error *ngIf="firstFormGroup.controls.name.errors?.duplicateApp">
+            App already exists.
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="mate-form-control form-fields" formGroupName="firstFormGroup">
+        <mat-form-field>
+          <mat-label fcHelp="Description of your application">Description</mat-label>
+          <textarea matInput formControlName="description"></textarea>
+          <mat-error *ngIf="firstFormGroup.controls.description.errors?.minlength">
+            Minimum length must be 2.
+          </mat-error>
+          <mat-error *ngIf="firstFormGroup.controls.description.errors?.maxlength">
+            Maximum length should not more than 1000.
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="mate-form-control form-fields" formGroupName="firstFormGroup">
+        <mat-form-field>
+          <mat-label
+            fcHelp="Uniquely identifies your project across all projects. A Group Id starts with a reversed domain name you control">
+            Group Id</mat-label>
+          <input matInput formControlName="groupId">
+          <!-- <mat-hint>Ex: com.fastcode</mat-hint> -->
+          <mat-error *ngIf="firstFormGroup.controls.groupId.errors?.required">
+            Group Id is required
+          </mat-error>
+          <mat-error *ngIf="firstFormGroup.controls.groupId.errors?.pattern">
+            Incorrect format.
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="mate-form-control form-fields" formGroupName="firstFormGroup">
+        <mat-form-field>
+          <mat-label fcHelp="Will be used as the name of the jar file">Artifact Id</mat-label>
+          <input matInput formControlName="artifactId">
+          <!-- <mat-hint>Ex: demo</mat-hint> -->
+          <mat-error *ngIf="firstFormGroup.controls.artifactId.errors?.required">
+            Artifact Id is required
+          </mat-error>
+          <mat-error *ngIf="firstFormGroup.controls.artifactId.errors?.pattern">
+            Incorrect format. ArtifactId should start with alphabets and should only contain alphabets and numerical
+            values.
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="mate-form-control form-fields" formGroupName="firstFormGroup" *ngIf="!checkProduction">
+        <mat-form-field>
+          <mat-label fcHelp="The name of the destination directory where the application will be created">
+            Destination Path</mat-label>
+          <input matInput formControlName="destinationPath" placeholder="Ex: D:/AppsDirectory">
+          <!-- <mat-hint>Ex: D:/AppsDirectory</mat-hint> -->
+          <mat-error *ngIf="firstFormGroup.controls.destinationPath.errors?.required">
+            Destination Path is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="mate-form-control form-fields" formGroupName="firstFormGroup"
+        *ngIf="firstFormGroup.controls.upgrade.value != 'true' || firstFormGroup.controls.generationType.value == 'backend'">
+        <mat-form-field>
+          <mat-label fcHelp="Generate both back-end and front-end or back-end only">Generation Type
+          </mat-label>
+          <mat-select formControlName="generationType">
+            <mat-option value="all">All</mat-option>
+            <mat-option value="backend">Backend Only</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <!-- <div class="mate-form-control form-fields" formGroupName="firstFormGroup">
+                <mat-form-field [hideRequiredMarker]="hideRequiredMarker">
+                    <mat-select placeholder="Upgrade" formControlName="upgrade">
+                        <mat-option>Select</mat-option>
+                        <mat-option value="true">Yes</mat-option>
+                        <mat-option value="false">No</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <div *ngIf="firstFormGroup.controls.upgrade.errors" class="invalid-feedback">
+                    <div *ngIf="firstFormGroup.controls.upgrade.errors.required">Upgrade is required</div>
+                </div>
+            </div> -->
+    </mat-card-content>
+    <mat-card-actions>
+      <div class="mate-form-control">
+        <button mat-raised-button color="primary" routerLink="/fastcode/home">Cancel</button>
+        <button color="primary" mat-raised-button matStepperPrevious>Back</button>
+        <button mat-raised-button color="primary" [disabled]="!firstFormGroup.valid"
+          (click)="submitForm()">Next</button>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+</form>

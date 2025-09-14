@@ -1,0 +1,105 @@
+<!-- <div class="login-form">
+  <h3 class="heading">SIGN IN</h3>
+  <div class="alert alert-danger alert-dismissible" id="signup-error" *ngIf="apiError.show" role="alert">
+    {{ apiError.msg }}
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <form [formGroup]="loginForm" #g="ngForm">
+    <div class="form-group">
+      <input type="text" formControlName="email" class="form-control" placeholder="Username" />
+    </div>
+    <div class="form-group">
+      <input type="password" class="form-control" placeholder="Password" formControlName="password"/>
+    </div>
+    <div class="form-group">
+      <button type="submit" [disabled]="disabled" class="btnSubmit" (click)="login()" id="login-btn">
+        <i class="fa fa-refresh fa-spin" *ngIf="disabled"></i>Log In
+      </button>
+    </div>
+    <div class="form-group">
+      <span class="Signup" [routerLink]="['/forgot-password']">
+        <a href="javascript:;">forgot password?</a>
+      </span>
+    </div>
+  </form>
+</div> -->
+
+<section class="spinner-container" *ngIf="loading" style="z-index:99999999;">
+  <mat-spinner></mat-spinner>
+</section>
+<div class="login-container">
+  <mat-card class="item-card">
+    <mat-card-title class="text-center">
+      <figure class="logo">
+        <img src="../../assets/images/logo.png" alt="logo" style="    border-radius: 46px;" />
+      </figure>
+      <figcaption class="text-center">
+        <h2 class="sub-title">Log In</h2>
+      </figcaption>
+    </mat-card-title>
+    <mat-card-content *ngIf="authType != 'oidc'">
+      <form [formGroup]="itemForm" #loginNgForm="ngForm" (ngSubmit)="onSubmit()" class="item-form">
+        <!-- <mat-form-field>
+          <span matPrefix><i class="material-icons">
+              work
+            </i> &nbsp;</span>
+          <input formControlName="tenant" matInput placeholder="Enter Organization" required>
+          <mat-error *ngIf="!itemForm.get('tenant').valid && itemForm.get('tenant').touched">Tenant
+            is required</mat-error>
+        </mat-form-field> -->
+        <mat-form-field>
+          <span matPrefix><i class="material-icons">
+              account_circle
+            </i> &nbsp;</span>
+          <input formControlName="userName" matInput placeholder="Enter User Name" required>
+          <mat-error *ngIf="!itemForm.get('userName').valid && itemForm.get('userName').touched">Username
+            is required</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+          <span matPrefix><i class="material-icons">
+              https
+            </i> &nbsp;
+          </span>
+          <input type="password" formControlName="password" matInput placeholder="Enter Password" required>
+          <mat-error *ngIf="!itemForm.get('password').valid && itemForm.get('password').touched">Password
+            is required</mat-error>
+        </mat-form-field>
+        <mat-error *ngIf="itemForm.errors?.emailNotConfirmedError">
+          <span>{{ 'LOGIN.ERRORS.INACTIVE-USER.0' | translate }}&nbsp;</span>
+          <a href="javascript:;" (click)="resendConfirmation()">{{ 'LOGIN.ERRORS.INACTIVE-USER.1' | translate }}</a>
+          <span>&nbsp;{{ 'LOGIN.ERRORS.INACTIVE-USER.2' | translate }}</span>
+        </mat-error>
+        <mat-error *ngIf="itemForm.errors?.passwordUserNameError && (itemForm.touched || itemForm.dirty)">
+          Invalid login information.
+        </mat-error>
+        <mat-card-actions class="item-action text-center">
+          <button name="login" mat-flat-button color="primary" class="btn-submit">
+            Login &nbsp; <i class="material-icons" style="color:#fff; bottom:0;">
+              near_me
+            </i>
+          </button>
+        </mat-card-actions>
+        <span [routerLink]="['/forgot-password']" style="text-align: center">
+          <a href="javascript:;">forgot password?</a>
+        </span>
+        <br /><br />
+        <span
+          [innerHTML]="'LOGIN.MESSAGES.REGISTER' | translate"
+          [routerLink]="['/register']"
+          style="text-align: center"
+        >
+        </span>
+      </form>
+    </mat-card-content>
+    <mat-card-content *ngIf="authType == 'oidc'">
+      <p>Login via your OpenID Connect provider.</p>
+      <mat-card-actions class="item-action text-center">
+        <button (click)="onSubmit()" name="login" mat-flat-button color="primary" class="btn-submit">
+          Login
+        </button>
+      </mat-card-actions>
+    </mat-card-content>
+  </mat-card>
+</div>

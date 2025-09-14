@@ -1,0 +1,49 @@
+.example-action-buttons {
+    padding-bottom: 20px;
+  }
+  
+  .example-headers-align .mat-expansion-panel-header-title,
+  .example-headers-align .mat-expansion-panel-header-description {
+    flex-basis: 0;
+    font-size: 18px !important;
+    color: red;
+  }
+  
+  .example-headers-align .mat-expansion-panel-header-description {
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .example-headers-align .mat-form-field + .mat-form-field {
+    margin-left: 8px;
+  }
+
+  .mat-expansion-panel-content:after {
+      width: 0 !important;
+  }
+  
+  .list-item {
+    list-style: outside;
+  }
+
+  ul {
+    padding-inline-start: 40px;
+  }
+
+.mat-dialog-container mat-card-content.mat-card-content {
+    max-height: calc(100vh - 205px);
+}
+
+.mat-card-title {
+    display: flex;
+    color: red;
+}
+
+mat-accordion {
+  .mat-expansion-panel-body {
+    font-size: 16px !important;
+  }
+  * {
+    font-size: 16px;
+  }
+}

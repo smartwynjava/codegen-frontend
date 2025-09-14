@@ -1,0 +1,224 @@
+<div class="mate-form-container">
+  <ng-container *ngIf="!tablesFecthed">
+    <mat-spinner class="custom-spinner" diameter="60"></mat-spinner>
+  </ng-container>
+  <ng-container *ngIf="tablesFecthed">
+    <form [formGroup]="stepperForm">
+      <mat-card>
+        <mat-card-content class="mat_card_content">
+          <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+            <mat-form-field>
+              <mat-label fcHelp="Where you store login credentials for your users">
+                Authentication Method
+              </mat-label>
+              <mat-select placeholder="Authentication Method" #authenticationType formControlName="authenticationType">
+                <mat-option *ngFor="let authenMethod of authenticationMethods" [value]="authenMethod.value">
+                  {{authenMethod.label}}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="authInfoFormGroup.get('authenticationType').errors?.required">
+                Authentication Method is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <ng-container
+            *ngIf="stepperForm.get('authInfoFormGroup').get('authenticationType').value && stepperForm.get('authInfoFormGroup').get('authenticationType').value !='NONE'">
+            <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+              <mat-form-field>
+                <mat-label fcHelp="Whether you have a table in your application schema for storing user information">
+                  Do you have a User table</mat-label>
+                <mat-select #isuserTable formControlName="isuserTable">
+                  <!-- <mat-option>select</mat-option> -->
+                  <mat-option value="yes">Yes</mat-option>
+                  <mat-option value="no">No</mat-option>
+                </mat-select>
+                <mat-error *ngIf="authInfoFormGroup.get('isuserTable').errors?.required">
+                  User table is required.
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <ng-container *ngIf="stepperForm.get('authInfoFormGroup').get('isuserTable').value == 'yes'">
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+                <mat-form-field>
+                  <mat-label fcHelp=" Select the table in your application database that stores user information">
+                    Authentication Table</mat-label>
+                  <mat-select #authenticationTable formControlName="authenticationTable">
+                    <!-- <mat-option>select</mat-option> -->
+                    <ng-container *ngFor="let fetchTables of tablesList; let tableIndex = index">
+                      <mat-option [value]="fetchTables">{{fetchTables}}</mat-option>
+                    </ng-container>
+                  </mat-select>
+                  <mat-error *ngIf="authInfoFormGroup.get('authenticationTable').errors?.required">
+                    Authentication Table is required.
+                  </mat-error>
+                  <mat-error *ngIf="authInfoFormGroup.get('authenticationTable').errors?.invalidAuthenticationTable">
+                    Authentication table should have only one required field.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </ng-container>
+            <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup"
+              *ngIf="authenticationType.value == 'OIDC' || authenticationType.value =='LDAP'">
+              <mat-form-field>
+                <mat-label
+                  fcHelp="Whether you are storing both user and group information in LDAP or only user information">
+                  Information stored</mat-label>
+                <mat-select #userOnly formControlName="userOnly">
+                  <!-- <mat-option>select</mat-option> -->
+                  <mat-option value="true">Users Only</mat-option>
+                  <mat-option value="false">Users & Groups</mat-option>
+                </mat-select>
+                <mat-error *ngIf="authInfoFormGroup.get('userOnly').errors?.required">
+                  Information stored is required.
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <ng-container *ngIf="authenticationType.value=='LDAP'">
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup" *ngIf="stepperForm.get('authInfoFormGroup').get('userOnly').value == 'true'">
+                <mat-form-field>
+                  <mat-label fcHelp="Username of the admin user">Admin Username</mat-label>
+                  <input matInput formControlName="defaultUsername" placeholder="Ex: admin">
+                  <!-- <mat-hint>Ex: admin</mat-hint> -->
+                  <mat-error *ngIf="authInfoFormGroup.get('defaultUsername').errors?.required">
+                    Admin User is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+                <mat-form-field>
+                  <mat-label fcHelp="LDAP Group name of the admin user">Admin Group Name</mat-label>
+                  <input matInput formControlName="defaultRoleName" placeholder="Ex: role_admin">
+                  <!-- <mat-hint>Ex: role_admin</mat-hint> -->
+                  <mat-error *ngIf="authInfoFormGroup.get('defaultRoleName').errors?.required">
+                    Admin Group Name is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+                <mat-form-field>
+                  <mat-label fcHelp="LDAP Context Source Url">Context Source Url</mat-label>
+                  <input matInput formControlName="contextSourceUrl" placeholder="Ex: ldap://localhost:389">
+                  <!-- <mat-hint>Ex: ldap://localhost:389</mat-hint> -->
+                  <mat-error *ngIf="authInfoFormGroup.get('contextSourceUrl').errors?.required">
+                    Context Source Url is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+                <mat-form-field>
+                  <mat-label
+                    fcHelp="Typically, this could be userPrincipalName or sAMAccountName in Active Directory and uid for most LDAP implementations based on OpenLDAP">
+                    Logon Name</mat-label>
+                  <input matInput formControlName="logonName" placeholder="Ex: uid">
+                  <!-- <mat-hint>Ex: uid</mat-hint> -->
+                  <mat-error *ngIf="authInfoFormGroup.get('logonName').errors?.required">
+                    Logon Name is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+                <mat-form-field>
+                  <mat-label fcHelp="Fully distinguished name of the admin user having “read all” privileges">
+                    Manager DN</mat-label>
+                  <input matInput formControlName="managerDn" placeholder="Ex: uid=admin,ou=system">
+                  <!-- <mat-hint>Ex: uid=admin,ou=system</mat-hint> -->
+                  <mat-error *ngIf="authInfoFormGroup.get('managerDn').errors?.required">
+                    Manager DN is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+                <mat-form-field>
+                  <mat-label fcHelp="Password of the admin user having “read all” privileges">Manager Password
+                  </mat-label>
+                  <input type="password" matInput formControlName="managerPassword">
+                  <mat-error *ngIf="authInfoFormGroup.get('managerPassword').errors?.required">
+                    Manager Password is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+                <mat-form-field>
+                  <mat-label fcHelp="The base search path for users">User Search Base</mat-label>
+                  <input matInput formControlName="usersearchbase" placeholder="Ex: ou=people,dc=fastcode,dc=com">
+                  <!-- <mat-hint>Ex: ou=people,dc=fastcode,dc=com</mat-hint> -->
+                  <mat-error *ngIf="authInfoFormGroup.get('usersearchbase').errors?.required">
+                    User Search Base is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+                <mat-form-field>
+                  <mat-label fcHelp="The filter expression to use to find users in the user search base">User
+                    Search Filter</mat-label>
+                  <input matInput formControlName="usersearchfilter" placeholder="{{'Ex: (uid={0})'}}">
+                  <!-- <mat-hint>{{'Ex: (uid={0})'}}</mat-hint> -->
+                  <mat-error *ngIf="authInfoFormGroup.get('usersearchfilter').errors?.required">
+                    User Search Filter is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup"
+                *ngIf="stepperForm.get('authInfoFormGroup').get('userOnly').value == 'false'">
+                <mat-form-field>
+                  <mat-label fcHelp="The base search path for groups">Group Search Base</mat-label>
+                  <input matInput formControlName="groupsearchbase" placeholder="Ex: ou=groups,dc=fastcode,dc=com">
+                  <!-- <mat-hint>Ex: ou=groups,dc=fastcode,dc=com</mat-hint> -->
+                  <mat-error *ngIf="authInfoFormGroup.get('groupsearchbase').errors?.required">
+                    Group Search Base is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup"
+                *ngIf="stepperForm.get('authInfoFormGroup').get('userOnly').value == 'false'">
+                <mat-form-field>
+                  <mat-label fcHelp="The filter expression to use to find groups in the group search base">
+                    Group Search Filter</mat-label>
+                  <input matInput formControlName="groupsearchfilter" placeholder="{{'Ex: (member={0})'}}">
+                  <!-- <mat-hint>{{'Ex: (member={0})'}}</mat-hint> -->
+                  <mat-error *ngIf="authInfoFormGroup.get('groupsearchfilter').errors?.required">
+                    Group Search Filter is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="authenticationType.value=='OIDC'">
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+                <mat-form-field>
+                  <mat-label fcHelp="Get this information from your OIDC provider">Client Id</mat-label>
+                  <input matInput formControlName="clientid">
+                  <mat-error *ngIf="authInfoFormGroup.get('clientid').errors?.required">
+                    Client Id is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="mate-form-control form-fields" formGroupName="authInfoFormGroup">
+                <mat-form-field>
+                  <mat-label fcHelp="Get this information from your OIDC provider">Issuer Uri</mat-label>
+                  <input matInput formControlName="issueruri">
+                  <mat-error *ngIf="authInfoFormGroup.get('issueruri').errors?.required">
+                    Issuer Uri is required.
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </ng-container>
+          </ng-container>
+          <!-- <p *ngIf="stepperForm.get('secondFormGroup').get('dbInfo').value === 'sample'" class="sample-schema-message">
+            Authentication information has been pre-selected for the sample application. Please click the "Next"
+            button to move onto the next screen.
+          </p> -->
+        </mat-card-content>
+        <mat-card-actions>
+          <div class="mate-form-control">
+            <button color="primary" mat-raised-button routerLink="/fastcode/home">Cancel</button>
+            <button color="primary" mat-raised-button matStepperPrevious>Back</button>
+            <button color="primary" [disabled]="!authInfoFormGroup.valid" mat-raised-button matStepperNext>Next</button>
+            <button color="accent" [disabled]="!authInfoFormGroup.valid" mat-raised-button (click)="generate()" *ngIf="skipOrNot" class="skip-generate-btn">Skip & Generate</button>
+          </div>
+        </mat-card-actions>
+      </mat-card>
+    </form>
+  </ng-container>
+</div>

@@ -1,0 +1,91 @@
+@import 'assets/css/bootstrap.min.css';
+@import 'assets/css/font-awesome.min.css';
+@import 'assets/scss/main.scss';
+@import 'assets/css/pagenotfound.css';
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import 'assets/css/animate.min.css';
+
+.canvas-height .smooth-dnd-container.vertical, .canvas-height {
+  min-height: 198vh;
+}
+.grid-height , .grid-height .vertical{
+  min-height: 100% !important;
+  height: 100%!important;
+}
+
+// .grid-height {
+//   smooth-dnd-draggable.smooth-dnd-draggable-wrapper.ng-star-inserted {
+//     width: 100%!important;
+//   }
+// }
+.full-width {
+	width: 100%;
+}
+
+.smooth-dnd-container.vertical > .smooth-dnd-draggable-wrapper {
+  // display: inline-block!important;
+  overflow: unset!important;
+}
+
+.fieldset {
+  position: relative;
+  border: 1px solid #949494;
+}
+.legend {
+  position: absolute;
+  top: -12px;
+  z-index: 9999;
+  background: #f2fbfd;
+  left: 11px;
+  padding: 0px 6px;
+}
+.pd-14 {
+  padding: 14px;
+}
+.pos-absolute {
+  position: absolute;
+}
+.form-control:focus {
+    box-shadow: none;
+}
+
+.smooth-dnd-draggable-wrapper {
+	position: relative;
+	display: inline-block;
+}
+
+.smooth-dnd-draggable-wrapper:hover .edit {
+	display: block;
+}
+
+.edit {
+	position: absolute;
+	right: 0;
+	top: 0;
+	display: none;
+}
+
+.edit a {
+	color: #949494;
+	font-size: 12px;
+}
+
+.grid-delete {
+  position: absolute;
+	right: 0;
+	top: 0;
+	display: none;
+}
+
+.grid-delete a {
+  color: #949494;
+	font-size: 12px;
+}
+
+.draggable-item:hover .grid-delete {
+  display: block;
+}
+
+.cdk-overlay-container {
+  z-index: 9999;
+}

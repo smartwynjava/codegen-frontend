@@ -1,0 +1,31 @@
+h4 {
+    cursor: pointer !important;
+    outline: none !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 240px;
+    margin-right: 5px;
+  }
+  
+  .alert {
+    margin-bottom: unset;
+    margin: 12px 30px;
+  }
+  .mx-w-442 {
+    max-width: 442px;
+  }
+  .blog-wrap .info-para p {
+    word-break: break-all;
+    height: 58px;
+  }
+  .no-proj {
+    text-align: center;
+    font-size: 31px;
+    color: #666666;
+    border: 1px solid #e1e0e0;
+    border-radius: 20px;
+    margin-top: 39px;
+    box-shadow: 3px 3px #cecece;
+    padding: 10px;
+  }

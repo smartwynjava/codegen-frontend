@@ -1,0 +1,19 @@
+<div class="provider-message" style="font-size:16px;text-align: center;margin-left: 15%;margin-right: 15%;">
+  <div *ngIf="isNoGitProviders()">
+    <fa-icon [icon]="'exclamation-triangle'"></fa-icon>&nbsp;
+    <span>{{noGitProvidersMessage}}</span>
+  </div>
+  <div *ngIf="isAlertShowing() && hasGitConfigPermission">
+    <p>
+      <span>{{warningMessage}}</span>
+    </p>
+    <p class="text-center">
+      <a color="accent" mat-raised-button (click)="configureGit()">Connect your {{displayedGitProvider}}
+        account</a>
+    </p>
+  </div>
+  <p *ngIf="isAtLeastOneGitProviderAvailableAndConfigured()">
+    <!-- <mat-icon>info</mat-icon> -->
+    The fastCode bot {{infoMessage}}
+  </p>
+</div>
